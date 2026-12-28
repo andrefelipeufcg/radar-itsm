@@ -1,0 +1,1333 @@
+{
+ "checkedAt": "2026-12-10T10:46:03.605Z",
+ "edition": "2026-12-07",
+ "status": "Curadoria verificada com limitações",
+ "note": "Correção: a consulta pela ferramenta de pesquisa web falhou para os repositórios de plugins; acesso aos arquivos setup.php dos três foi confirmado posteriormente pelo conector GitHub. Essa leitura não constitui teste completo nem comprova compatibilidade. Os alertas de GLPI e PHP permanecem; consulte o fornecedor dos pacotes quanto a correções retroportadas.",
+ "items": [
+  {
+   "id": "php-migracao-82-83-20261210",
+   "date": "2026-12-10",
+   "themes": [
+    "GLPI 11",
+    "Plugins",
+    "Segurança"
+   ],
+   "title": "Guia: prepare a migração do PHP 8.2 para 8.3",
+   "summary": "O manual do PHP reúne mudanças incompatíveis entre as linhas 8.2 e 8.3 e recomenda testá-las antes da mudança em produção. O suporte de segurança do projeto PHP à linha 8.2 termina em 31 de dezembro de 2026.",
+   "impact": "A atualização pode exigir ajustes em código, extensões e configuração. Não foi verificada incompatibilidade específica no GLPI ou nos plugins de André; confirme a matriz da versão instalada antes de escolher o destino.",
+   "actions": [
+    "Inventariar PHP do servidor web e CLI, extensões e fornecedor; confirmar suporte do GLPI e de cada plugin à versão escolhida.",
+    "Preparar backup e teste de restauração; instalar a versão pretendida em homologação e conferir extensões e configuração.",
+    "Testar criação de entidades, login Google e gov.br, formulários, APIs, tarefas automáticas e logs; planejar retorno."
+   ],
+   "url": "https://www.php.net/manual/en/migration83.php",
+   "source": "PHP · manual de migração",
+   "priority": "Atenção",
+   "kind": "Guia"
+  },
+  {
+   "id": "google-oauth-uri-retorno-20261210",
+   "date": "2026-12-10",
+   "themes": [
+    "Google",
+    "GLPI 11"
+   ],
+   "title": "Guia Google: confira a URL de retorno OAuth após alterações no GLPI",
+   "summary": "A documentação do Google exige que a aplicação web utilize uma URL de redirecionamento autorizada nas credenciais OAuth e siga as regras de validação do serviço.",
+   "impact": "Uma alteração de endereço, protocolo ou caminho pode interromper a autorização se a URL enviada deixar de corresponder à cadastrada. Nenhuma falha específica na instalação foi confirmada.",
+   "actions": [
+    "Identificar a URL de retorno usada pela integração no ambiente de homologação.",
+    "Comparar protocolo, domínio e caminho com a URL autorizada no projeto Google correspondente.",
+    "Testar login completo e rejeição ou cancelamento do consentimento; não registrar códigos nem tokens nos logs."
+   ],
+   "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "source": "Google Identity · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-habilitacao-mudancas-20261210",
+   "date": "2026-12-10",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: planeje mudanças de GLPI e PHP com controle de riscos",
+   "summary": "Guia: a PeopleCert apresenta a habilitação de mudanças do ITIL 4 como prática para gerenciar alterações, reduzir riscos e apoiar a continuidade dos serviços.",
+   "impact": "Aplicar essa orientação a atualizações do GLPI e PHP facilita coordenar equipes, testar integrações e decidir quando interromper ou reverter uma mudança.",
+   "actions": [
+    "Registrar escopo, serviços afetados, responsáveis e riscos da atualização.",
+    "Definir testes de homologação, janela, comunicação e critérios para retorno.",
+    "Conferir backup e procedimento de restauração; revisar resultados após a mudança."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-change-enablement-3794",
+   "source": "PeopleCert · guia ITIL 4",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-coletor-nao-importados-20261209",
+   "date": "2026-12-09",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "Guia GLPI: investigue e-mails que não viraram chamados",
+   "summary": "A FAQ oficial orienta conferir e-mails não importados, regras de atribuição de entidade e cabeçalhos que podem levar à recusa pelo coletor.",
+   "impact": "O registro de recusa e as regras ajudam a distinguir problemas de coleta de mensagens de problemas na atribuição dos chamados; não identificam por si só a causa de um caso específico.",
+   "actions": [
+    "Consultar Configurar > Coletores > E-mails não importados e registrar o motivo.",
+    "Verificar a regra que atribui a entidade e os cabeçalhos da mensagem original.",
+    "Testar um novo envio em homologação e conferir coleta, entidade e histórico."
+   ],
+   "url": "https://help.glpi-project.org/faq/glpi/notifications_and_receivers",
+   "source": "Central de ajuda GLPI · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-plugin-requisitos-atualizacao-20261209",
+   "date": "2026-12-09",
+   "themes": [
+    "GLPI 11",
+    "Plugins"
+   ],
+   "title": "Guia para plugins: verifique requisitos antes de atualizar GLPI e PHP",
+   "summary": "A documentação de desenvolvimento descreve requisitos de versão do GLPI e PHP e verificações adicionais de extensões para plugins.",
+   "impact": "Declarar limites e validar dependências ajuda a evitar instalação em ambiente não suportado. Os arquivos principais dos plugins foram acessados, mas sua compatibilidade não foi validada por teste completo.",
+   "actions": [
+    "Revisar requisitos declarados de GLPI, PHP e extensões em cada plugin.",
+    "Em homologação, testar instalação, ativação, atualização e verificação de requisitos nas versões pretendidas.",
+    "Testar criação de entidades, autenticação gov.br, formulários e integrações conforme cada plugin; validar backup e restauração."
+   ],
+   "url": "https://glpi-developer-documentation.readthedocs.io/en/latest/plugins/requirements.html",
+   "source": "Documentação de desenvolvimento GLPI · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-requisicoes-atendimento-20261209",
+   "date": "2026-12-09",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: organize o atendimento de requisições de serviço",
+   "summary": "Guia: a PeopleCert descreve a gestão de requisições como prática para atender pedidos de serviços, informações e acesso, com processos, responsáveis e métricas.",
+   "impact": "Padronizar requisições frequentes no catálogo facilita encaminhar pedidos à equipe responsável e acompanhar prazo e qualidade do atendimento.",
+   "actions": [
+    "Identificar requisições recorrentes e definir informações necessárias em cada formulário.",
+    "Definir responsável, fluxo de atendimento e prazo compatível com o serviço.",
+    "Acompanhar tempo de atendimento e revisar requisições devolvidas por falta de informação."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-service-request-management-3690",
+   "source": "PeopleCert · guia ITIL 4",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "govbrsso-diagnostico-conexao-20261208",
+   "date": "2026-12-08",
+   "themes": [
+    "gov.br",
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "Guia gov.br: investigue falhas na troca do código por token",
+   "summary": "O roteiro oficial descreve erro de conexão na chamada ao endpoint de token e aponta bloqueio do IP do servidor no firewall do gov.br como uma das situações documentadas.",
+   "impact": "Uma falha de rede durante o login exige investigar a conexão antes de atribuir a causa ao plugin. As orientações são aplicáveis ao diagnóstico; não foi verificado defeito específico no govbrsso.",
+   "actions": [
+    "Registrar o horário, a etapa do fluxo e o erro de rede, sem expor tokens ou dados pessoais.",
+    "Verificar DNS, saída HTTPS, proxy e firewall do servidor; consultar o roteiro e o suporte do gov.br sobre o IP autorizado.",
+    "Reproduzir em homologação e testar retorno ao GLPI após corrigir a conectividade."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/erroscomuns.html",
+   "source": "gov.br · roteiro técnico",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "google-id-token-validacao-20261208",
+   "date": "2026-12-08",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "title": "Guia Google: valide o ID token no servidor",
+   "summary": "A documentação do Google orienta validar assinatura, destinatário e validade do ID token no servidor e conferir o emissor; quando houver restrição de domínio Workspace, verifique a declaração hd.",
+   "impact": "A validação inadequada pode permitir aceitar credenciais emitidas para outra aplicação ou já expiradas. A documentação não confirma falha na integração usada no seu GLPI.",
+   "actions": [
+    "Revisar a validação pelo servidor usando biblioteca apropriada e client ID configurado.",
+    "Testar em homologação token expirado, assinatura inválida e audiência diferente; verificar hd se houver restrição de domínio.",
+    "Conferir logs sem registrar tokens e repetir os testes após atualizar a integração."
+   ],
+   "url": "https://developers.google.com/identity/gsi/web/guides/verify-google-id-token",
+   "source": "Google Identity · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil5-niveis-melhoria-servico-20261208",
+   "date": "2026-12-08",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL 5: relacione níveis de serviço à melhoria contínua",
+   "summary": "Guia: a PeopleCert apresenta o ITIL Service versão 5 com foco no ciclo de vida dos serviços, níveis de serviço, confiabilidade operacional e melhoria contínua.",
+   "impact": "Na central de serviços, revisar metas junto com resultados e necessidades dos usuários ajuda a identificar onde melhorar o atendimento. As ações sugeridas são uma aplicação prática da equipe.",
+   "actions": [
+    "Escolher um serviço e registrar suas metas e expectativas acordadas.",
+    "Comparar prazos, volume de incidentes e relatos dos usuários em um período definido.",
+    "Priorizar uma melhoria, atribuir responsável e acompanhar o resultado na próxima revisão."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-service-version-5-4181",
+   "source": "PeopleCert · ITIL 5",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "tag-2151-csp-busca-20261207",
+   "date": "2026-12-07",
+   "themes": [
+    "Plugins",
+    "GLPI 11",
+    "Segurança"
+   ],
+   "title": "Plugin gratuito Tag: histórico registra correções e adaptação à política CSP",
+   "summary": "O histórico oficial do Tag, disponibilizado sob licença GPL, registra na versão 2.15.1 ajustes para política de segurança de conteúdo, correções em buscas e associações de etiquetas e melhorias de desempenho. A página de releases não pôde ser confirmada nesta consulta.",
+   "impact": "A correção pode ajudar quem usa etiquetas por entidade ou com muitos itens associados. O histórico relata suporte ao GLPI 12 na versão 2.15.0, mas não confirma a matriz exata da 2.15.1; verifique o pacote antes de instalar.",
+   "actions": [
+    "Conferir no mantenedor se o pacote 2.15.1 foi publicado e seus requisitos exatos para a versão instalada do GLPI.",
+    "Preparar backup e testar em homologação pesquisa por etiqueta e entidade, associações, permissões e desempenho.",
+    "Validar o comportamento dos scripts e etiquetas com a política CSP quando disponível para a versão utilizada."
+   ],
+   "url": "https://github.com/pluginsGLPI/tag/blob/main/CHANGELOG.md",
+   "source": "pluginsGLPI · histórico oficial; licença GPL-2.0",
+   "priority": "Atenção",
+   "kind": "Novidade"
+  },
+  {
+   "id": "glpi-csp-plugins-preparacao-20261207",
+   "date": "2026-12-07",
+   "themes": [
+    "GLPI 11",
+    "Plugins",
+    "Segurança"
+   ],
+   "title": "Guia para desenvolvedores: prepare plugins para a política CSP do GLPI",
+   "summary": "A documentação de desenvolvimento descreve CSP para GLPI 11.0.15 e 12.0.4. Na consulta às versões oficiais, essas versões ainda não foram confirmadas como lançadas. Nas linhas 11 e 12 descritas, a política só é habilitada quando todos os plugins ativos declaram compatibilidade.",
+   "impact": "Scripts sem nonce, eventos inline e URLs javascript: podem deixar de funcionar quando a política estiver ativa. É uma hipótese de teste para os plugins citados; a leitura parcial de seus arquivos não confirma incompatibilidade.",
+   "actions": [
+    "Consultar as notas de lançamento antes de atualizar e revisar scripts, eventos inline e URLs javascript: dos plugins.",
+    "Em homologação, usar os mecanismos documentados do GLPI para scripts e testar criação de entidades, login, formulários e integrações; conferir console e logs.",
+    "Declarar csp_compliant somente depois de validar todas as telas e fluxos; verificar também os demais plugins ativos."
+   ],
+   "url": "https://glpi-developer-documentation.readthedocs.io/en/latest/plugins/csp.html",
+   "source": "Documentação de desenvolvimento GLPI · guia",
+   "priority": "Atenção",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-monitoramento-eventos-incidentes-20261207",
+   "date": "2026-12-07",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: conecte monitoramento, eventos e atendimento de incidentes",
+   "summary": "Guia: a PeopleCert reúne monitoramento e gerenciamento de eventos, incidentes, problemas, requisições e central de serviços no conjunto de práticas Monitor, Support, Fulfil do ITIL 4.",
+   "impact": "Uma aplicação prática é relacionar alertas técnicos ao serviço afetado e definir quando abrir um incidente; isso ajuda a reduzir ruído e atribuir o atendimento com mais clareza.",
+   "actions": [
+    "Identificar serviços críticos e responsáveis e definir condições que exigem atendimento.",
+    "Correlacionar eventos repetidos e registrar incidentes com serviço, impacto e responsável.",
+    "Revisar alertas sem ação, recorrências e possíveis problemas com a equipe."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-monitor-support-and-fulfil-batch-1-3682",
+   "source": "PeopleCert · guia ITIL 4",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-desbloqueio-inventario-20261204",
+   "date": "2026-12-04",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: desbloqueie campos para atualização pelo inventário",
+   "summary": "Guia: campos modificados manualmente podem ficar bloqueados contra alterações do inventário automático. A aba de bloqueios permite remover o bloqueio do campo selecionado.",
+   "impact": "Após o desbloqueio, o campo pode ser atualizado pelo inventário, desde que a fonte envie o dado e as regras aplicáveis o permitam. O valor manual pode ser substituído.",
+   "actions": [
+    "Abrir o ativo e localizar o campo na aba Bloqueios.",
+    "Selecionar apenas o bloqueio desejado e usar Ações > Excluir permanentemente para remover o bloqueio.",
+    "Executar ou aguardar novo inventário e conferir valor, origem e histórico."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/assets/tabs/locks",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-notificacao-evento-destinatario-20261204",
+   "date": "2026-12-04",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: revise eventos e destinatários de notificações",
+   "summary": "Guia: uma definição de notificação reúne tipo de objeto, evento, modelos e destinatários, que podem incluir usuários, grupos ou papéis dinâmicos disponíveis.",
+   "impact": "Para diagnosticar ausência ou excesso de e-mails, confira a definição aplicável ao evento e à entidade; a documentação não garante um seletor individual de envio por tarefa.",
+   "actions": [
+    "Identificar o tipo de objeto e o evento que deve gerar a mensagem.",
+    "Conferir ativação, modelo, entidade e destinatários oferecidos na instância.",
+    "Testar cenários com usuários distintos e verificar fila e entrega."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/configuration/notifications/definitions",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-indicador-incidentes-prazo-20261204",
+   "date": "2026-12-04",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: interprete a resolução no prazo junto à experiência",
+   "summary": "Guia: artigo da comunidade PeopleCert define o indicador de incidentes resolvidos no prazo e recomenda interpretá-lo junto à satisfação e à experiência dos usuários.",
+   "impact": "Uma taxa alta, isoladamente, pode refletir metas pouco exigentes; investigar atrasos por serviço e categoria orienta melhorias mais úteis.",
+   "actions": [
+    "Definir quais incidentes e metas entram no indicador.",
+    "Comparar os resultados por serviço com relatos e satisfação dos usuários.",
+    "Investigar causas dos atrasos e revisar metas e recursos com as equipes."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/the-12-days-of-benchmarking-day-9",
+   "source": "PeopleCert Community · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-11014-1203-seguranca-20261203",
+   "date": "2026-12-03",
+   "themes": [
+    "GLPI 11",
+    "Segurança",
+    "Plugins"
+   ],
+   "title": "GLPI 11.0.14 e 12.0.3 corrigem cinco falhas de alta gravidade",
+   "summary": "O projeto recomenda atualizar: as versões corrigem acesso não autenticado a credenciais de agentes de inventário, criação de usuários fora das entidades autorizadas, acesso indevido a documentos em formulários e duas falhas de elevação de privilégios.",
+   "impact": "Instâncias das linhas 11 e 12 anteriores às correções devem ser avaliadas com prioridade. Os avisos identificam correções no núcleo, sem confirmar vulnerabilidade ou incompatibilidade nos plugins glpinewentity, govbrsso ou glpisqlforms.",
+   "actions": [
+    "Conferir versão instalada e avisos oficiais; preparar backup e testar restauração.",
+    "Homologar a versão corrigida da linha utilizada e os plugins na versão exata.",
+    "Testar criação de usuários e entidades, perfis e permissões, formulários e documentos, inventário, APIs e login local, Google e gov.br antes da produção."
+   ],
+   "url": "https://www.glpi-project.org/en/glpi-v12-03-v11-0-14/",
+   "source": "GLPI · comunicado oficial",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "glpi-11014-1203-desempenho-20261203",
+   "date": "2026-12-03",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI anuncia melhorias de desempenho em pesquisas e painéis",
+   "summary": "O comunicado das versões 11.0.14 e 12.0.3 informa melhorias de desempenho em páginas de pesquisa, detalhes e dashboards, além de correções de erros.",
+   "impact": "A melhora concreta depende do volume de dados e da configuração; compare o comportamento em homologação antes de planejar a janela de atualização.",
+   "actions": [
+    "Consultar as notas de alteração da linha instalada.",
+    "Medir pesquisas, detalhes e dashboards representativos antes e depois em homologação.",
+    "Validar filtros, permissões, integrações e plugins junto com o plano de retorno."
+   ],
+   "url": "https://www.glpi-project.org/en/glpi-v12-03-v11-0-14/",
+   "source": "GLPI · comunicado oficial",
+   "priority": "Planejar",
+   "kind": "Novidade"
+  },
+  {
+   "id": "itam-itsm-ativos-servicos-20261203",
+   "date": "2026-12-03",
+   "themes": [
+    "ITIL",
+    "ITSM",
+    "GLPI 11"
+   ],
+   "title": "ITAM e ITSM: conecte ativos aos chamados",
+   "summary": "Artigo do projeto GLPI explica como gestão de ativos e gestão de serviços, ambas relacionadas às práticas ITIL, se complementam por meio do inventário e do histórico de atendimento.",
+   "impact": "Vincular o equipamento ao chamado pode dar ao técnico contexto sobre o item e seus incidentes anteriores, ajudando a orientar manutenção e substituição.",
+   "actions": [
+    "Revisar a qualidade e os responsáveis pelo inventário.",
+    "Orientar a associação do item afetado aos chamados quando aplicável.",
+    "Analisar incidentes recorrentes por tipo de equipamento e revisar o cadastro após mudanças."
+   ],
+   "url": "https://www.glpi-project.org/en/itam-vs-itsm/",
+   "source": "GLPI · artigo ITAM e ITSM",
+   "priority": "Referência",
+   "kind": "Novidade"
+  },
+  {
+   "id": "glpi-rotas-metodos-plugin-guia-20261202",
+   "date": "2026-12-02",
+   "themes": [
+    "GLPI 11",
+    "Plugins"
+   ],
+   "title": "Plugins GLPI: teste rotas HTTP ao dar suporte a versões antigas",
+   "summary": "Guia: a documentação relata que, antes do GLPI 11.0.7, rotas de plugins restritas a métodos diferentes de GET podiam não ser encontradas; a correção está disponível desde a 11.0.7.",
+   "impact": "Plugins que usam controllers com rotas POST, PUT ou DELETE e pretendem apoiar GLPI 11 anterior à 11.0.7 precisam de tratamento compatível. Não foi confirmada incidência nos plugins de André.",
+   "actions": [
+    "Verificar as versões de GLPI suportadas e as rotas com restrição de método.",
+    "Para versões anteriores à 11.0.7, avaliar a alternativa documentada, mantendo a verificação explícita do método no controller.",
+    "Homologar métodos permitidos e recusados, autenticação e proteção contra CSRF."
+   ],
+   "url": "https://glpi-developer-documentation.readthedocs.io/en/latest/plugins/controllers.html",
+   "source": "GLPI · documentação para desenvolvedores",
+   "priority": "Atenção",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-acoes-automaticas-cli-guia-20261202",
+   "date": "2026-12-02",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: confira o cron das ações automáticas",
+   "summary": "Guia: a documentação diferencia o modo GLPI, acionado com usuários conectados, do modo CLI, baseado no agendador do servidor.",
+   "impact": "Uma ação configurada em CLI depende do cron do servidor; sua falha pode atrasar notificações e outras rotinas conforme a configuração.",
+   "actions": [
+    "Conferir se a ação está agendada e usa o modo esperado.",
+    "Verificar a execução do cron e o usuário apropriado no servidor.",
+    "Consultar os registros da ação e testar a rotina em homologação."
+   ],
+   "url": "https://help.glpi-project.org/faq/glpi/cron_automatic_action",
+   "source": "Documentação GLPI · FAQ",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-central-contato-20261202",
+   "date": "2026-12-02",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: mantenha a central como ponto de contato com usuários",
+   "summary": "Guia: a PeopleCert descreve a central de serviços como ponto de contato entre usuários e provedor, com papel na comunicação e na experiência de atendimento.",
+   "impact": "Mesmo quando a resolução envolve várias equipes, o usuário se beneficia de um canal claro para acompanhar o chamado.",
+   "actions": [
+    "Definir quem comunica o andamento ao usuário.",
+    "Registrar atualizações compreensíveis e encaminhamentos no chamado.",
+    "Revisar satisfação e dificuldades de contato para orientar melhorias."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/itil-1/itil4-practices-service-desk-3706/",
+   "source": "PeopleCert · ITIL 4 · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "php82-fim-suporte-20261201",
+   "date": "2026-12-01",
+   "themes": [
+    "Segurança",
+    "GLPI 11",
+    "Plugins"
+   ],
+   "title": "PHP 8.2: planeje o fim do suporte oficial de segurança",
+   "summary": "O suporte de segurança do projeto PHP para a linha 8.2 termina em 31 de dezembro de 2026. Até lá, a linha recebe apenas correções críticas conforme a política do projeto.",
+   "impact": "Servidores GLPI e plugins que usam PHP 8.2 precisam de planejamento para manter correções após o prazo. Distribuições ou fornecedores podem oferecer suporte próprio ou backports; confirme as condições e datas com o fornecedor.",
+   "actions": [
+    "Inventariar versões PHP do servidor web, CLI e extensões e confirmar a política de suporte do fornecedor.",
+    "Validar backup e homologar uma versão PHP ainda suportada compatível com o GLPI e cada plugin.",
+    "Testar login local e SSO, formulários, chamadas de API e tarefas automáticas antes da atualização."
+   ],
+   "url": "https://www.php.net/supported-versions.php",
+   "source": "PHP · versões suportadas",
+   "priority": "Atenção",
+   "kind": "Alerta"
+  },
+  {
+   "id": "glpi-plugins-requisitos-php-guia-20261201",
+   "date": "2026-12-01",
+   "themes": [
+    "GLPI 11",
+    "Plugins"
+   ],
+   "title": "Plugins GLPI: valide requisitos de PHP e extensões",
+   "summary": "Guia: a documentação de desenvolvimento GLPI orienta plugins a verificar durante a instalação requisitos adicionais de PHP ou extensões que não sejam obrigatórias no núcleo.",
+   "impact": "Na preparação para novas versões, um plugin pode depender de extensões diferentes das exigidas pelo GLPI. É uma verificação preventiva, sem incompatibilidade específica confirmada.",
+   "actions": [
+    "Inventariar requisitos e extensões usados por cada plugin próprio.",
+    "Testar instalação, ativação e atualização nas versões exatas de GLPI e PHP pretendidas.",
+    "Homologar integrações, permissões e mensagens de erro antes de produção."
+   ],
+   "url": "https://glpi-developer-documentation.readthedocs.io/en/latest/plugins/requirements.html",
+   "source": "GLPI · documentação para desenvolvedores",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-requisicoes-servico-guia-20261201",
+   "date": "2026-12-01",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: organize requisições de serviço com responsabilidades e métricas",
+   "summary": "Guia: a PeopleCert descreve a gestão de requisições de serviço, seus papéis, atividades e indicadores para acompanhar o atendimento das necessidades dos usuários.",
+   "impact": "Definir responsáveis e medir o atendimento ajuda a identificar atrasos em solicitações recorrentes e ajustar o catálogo.",
+   "actions": [
+    "Identificar requisições frequentes e os responsáveis por cada etapa.",
+    "Definir dados necessários e critérios claros para encaminhamento.",
+    "Acompanhar prazo e volume e revisar solicitações com maior demora."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-service-request-management-3690",
+   "source": "PeopleCert · ITIL 4 · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-regra-recalcular-prioridade-20261130",
+   "date": "2026-11-30",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: recalcule a prioridade ao alterar impacto ou urgência por regra",
+   "summary": "Guia: a documentação das regras de negócio orienta acrescentar a ação de recálculo de prioridade quando uma regra altera impacto ou urgência.",
+   "impact": "Sem a ação, a prioridade pode continuar com o valor anterior; valide o comportamento na versão e nas regras usadas pela instituição.",
+   "actions": [
+    "Inventariar regras que modificam impacto ou urgência.",
+    "Revisar a ação de recálculo de prioridade na mesma regra.",
+    "Testar criação e alteração de chamados em homologação."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/administration/rules/ticketbusinessrules",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-sla-regra-modelo-20261130",
+   "date": "2026-11-30",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: confira a origem do SLA antes de revisar regras",
+   "summary": "Guia: níveis de serviço podem ser atribuídos por regras, mas um SLA ou OLA definido manualmente na abertura ou por modelo não é redefinido pelas regras de negócio.",
+   "impact": "Uma regra aparentemente correta pode não alterar o acordo aplicado pelo formulário ou modelo; revise a precedência antes de mudar os prazos.",
+   "actions": [
+    "Conferir o SLA ou OLA configurado no formulário e no modelo.",
+    "Revisar critérios e entidade da regra de atribuição.",
+    "Simular chamados com e sem acordo prévio e comparar os prazos."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/configuration/service_levels",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-restauracao-incidentes-20261130",
+   "date": "2026-11-30",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: organize a resposta para restaurar o serviço",
+   "summary": "Guia: a PeopleCert destaca resolução de incidentes e restauração do serviço como objetivos da prática de gerenciamento de incidentes.",
+   "impact": "A equipe pode coordenar atendimento, comunicação e registro para reduzir a interrupção e facilitar a análise posterior.",
+   "actions": [
+    "Registrar serviço afetado, impacto, responsável e horário do incidente.",
+    "Comunicar o andamento aos envolvidos e aplicar a solução apropriada.",
+    "Validar a restauração com o usuário e registrar o que foi feito."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil4-practices-incident-management-3684",
+   "source": "PeopleCert · ITIL 4 · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-diagnostico-fila-notificacoes-20261127",
+   "date": "2026-11-27",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: diagnostique notificações que não chegam",
+   "summary": "Guia: o GLPI gera mensagens conforme evento e destinatários e as encaminha à fila de notificações para processamento pela ação automática.",
+   "impact": "A análise da fila, das regras e da ação automática ajuda a distinguir falhas de configuração de destinatários de atrasos de envio.",
+   "actions": [
+    "Conferir se a notificação do evento está ativa e os destinatários estão configurados.",
+    "Verificar a fila de notificações, os erros e a execução da ação automática correspondente na versão instalada.",
+    "Testar a configuração de e-mail e confirmar a entrega com um destinatário de homologação."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/configuration/notifications",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "govbr-pkce-state-20261127",
+   "date": "2026-11-27",
+   "themes": [
+    "gov.br",
+    "Segurança"
+   ],
+   "title": "gov.br: revise PKCE e state na autenticação",
+   "summary": "Guia: o roteiro técnico determina o uso de state validado pelo cliente e de PKCE, com code_challenge e método S256.",
+   "impact": "Verificar a associação da requisição à sessão e a troca segura do código ajuda a proteger o fluxo de autenticação. O roteiro não certifica um plugin específico.",
+   "actions": [
+    "Verificar a geração e validação de state na mesma sessão.",
+    "Conferir code_challenge S256 e o envio do code_verifier ao endpoint de token.",
+    "Testar solicitações inválidas em homologação e evitar registrar códigos ou segredos."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/iniciarintegracao.html",
+   "source": "Governo Federal · Login Único",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-conhecimento-dependencia-20261127",
+   "date": "2026-11-27",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: reduza a dependência de pessoas no suporte",
+   "summary": "Guia: artigo da comunidade PeopleCert relaciona a concentração de conhecimento em pessoas específicas a riscos para a continuidade dos processos.",
+   "impact": "Procedimentos e soluções acessíveis à equipe ajudam a manter o atendimento quando o especialista está ausente.",
+   "actions": [
+    "Identificar serviços que dependem de um único especialista.",
+    "Registrar procedimentos e soluções validadas em local acessível à equipe.",
+    "Definir responsáveis por revisão e testar a execução por outra pessoa."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/the-cost-of-processes-that-depend-on-heroes",
+   "source": "PeopleCert Community · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-gestao-problemas-20261126",
+   "date": "2026-11-26",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI: registre problemas associados a incidentes recorrentes",
+   "summary": "Guia: o GLPI permite criar problemas a partir de chamados ou pelo menu Assistência e registrar impactos, causas e sintomas.",
+   "impact": "Relacionar chamados recorrentes a um problema ajuda a organizar a investigação e compartilhar uma solução de contorno enquanto a causa é tratada.",
+   "actions": [
+    "Identificar chamados com sintomas recorrentes e criar ou vincular um problema.",
+    "Registrar impactos, sintomas, causa investigada e responsável.",
+    "Documentar solução de contorno e acompanhar tarefas e evolução."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/assistance/problems",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "google-id-token-sub-guia-20261126",
+   "date": "2026-11-26",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "title": "Google: use o identificador estável da conta no vínculo de login",
+   "summary": "Guia: o Google recomenda identificar contas pelo campo sub do ID token, pois um endereço de e-mail pode mudar.",
+   "impact": "Integrações que dependem exclusivamente do e-mail para identificar usuários podem precisar de revisão; a mudança exige planejamento para preservar vínculos existentes.",
+   "actions": [
+    "Verificar como a integração valida o ID token e identifica contas.",
+    "Planejar migração de vínculos existentes com critérios de conferência e recuperação.",
+    "Homologar login, alterações de endereço e conflitos sem registrar tokens."
+   ],
+   "url": "https://developers.google.com/identity/openid-connect/openid-connect",
+   "source": "Google for Developers",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-nivel-servico-expectativas-20261126",
+   "date": "2026-11-26",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: alinhe níveis de serviço às necessidades dos usuários",
+   "summary": "Guia: a PeopleCert descreve a gestão de níveis de serviço como a definição, negociação e acompanhamento de metas ligadas às necessidades do negócio.",
+   "impact": "Prazos de atendimento são mais úteis quando há acordo sobre serviço, horário de cobertura, prioridades e o que será medido.",
+   "actions": [
+    "Revisar com usuários e equipes quais serviços são mais críticos.",
+    "Acordar metas, horários e indicadores viáveis para cada serviço.",
+    "Acompanhar resultados e revisar metas e experiência periodicamente."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-service-level-management-3867",
+   "source": "PeopleCert · ITIL 4 · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "timelineticket-1161-glpi11",
+   "date": "2026-11-25",
+   "themes": [
+    "GLPI 11",
+    "Plugins",
+    "ITSM"
+   ],
+   "title": "TimelineTicket 11.6.1 adiciona opção de horário de expediente",
+   "summary": "O mantenedor publicou a versão 11.6.1 para GLPI ~11.0. A atualização adiciona opção de considerar horários de expediente nos tempos registrados e remove a exigência da extensão calendar nos relatórios. O projeto é licenciado sob AGPL-3.0.",
+   "impact": "A opção pode alterar a leitura dos tempos na linha do tempo dos chamados. Avalie o calendário usado e compare relatórios antes de ativá-la em produção.",
+   "actions": [
+    "Confirmar a versão exata do GLPI e a versão 11.6.1 do plugin indicada pelo mantenedor.",
+    "Validar backup e instalar primeiro em homologação.",
+    "Testar tempos de status, atribuição e relatórios com e sem a opção de horário de expediente."
+   ],
+   "url": "https://github.com/pluginsGLPI/timelineticket/releases/tag/11.6.1",
+   "source": "pluginsGLPI · GitHub",
+   "priority": "Planejar",
+   "kind": "Novidade"
+  },
+  {
+   "id": "govbr-logout-retorno-guia-20261125",
+   "date": "2026-11-25",
+   "themes": [
+    "gov.br",
+    "Segurança"
+   ],
+   "title": "gov.br: confira o endereço de retorno após logout",
+   "summary": "Guia: o roteiro do Login Único descreve o parâmetro post_logout_redirect_uri e exige que o endereço seja previamente liberado na credencial correspondente.",
+   "impact": "Um endereço de retorno não cadastrado pode atrapalhar o encerramento da sessão ou o retorno à aplicação. A integração deve ser testada separadamente por ambiente.",
+   "actions": [
+    "Conferir a URL de logout cadastrada na credencial de teste e na de produção.",
+    "Validar o endereço enviado pela integração e o retorno após o logout.",
+    "Testar encerramento da sessão e novo acesso sem registrar tokens em logs."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/iniciarintegracao.html",
+   "source": "Governo Federal · Login Único",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-savedsearch-monitorar-incidentes-20261125",
+   "date": "2026-11-25",
+   "themes": [
+    "ITIL",
+    "ITSM",
+    "GLPI 11"
+   ],
+   "title": "ITIL e GLPI: acompanhe chamados por pesquisas salvas",
+   "summary": "Guia: a PeopleCert reúne monitoramento, central de serviços e gestão de incidentes em práticas de suporte; o GLPI permite criar alertas para pesquisas salvas.",
+   "impact": "Uma pesquisa de chamados sem atribuição ou com prazo vencido pode apoiar a revisão periódica da equipe. A escolha de destinatários e critérios depende da configuração da instância.",
+   "actions": [
+    "Definir com a equipe os critérios de acompanhamento e a frequência.",
+    "Salvar a pesquisa e configurar alerta, notificação ativa, modelo e destinatários.",
+    "Testar um envio e verificar as ações automáticas e os resultados da pesquisa."
+   ],
+   "url": "https://help.glpi-project.org/faq/glpi/saved_searches",
+   "source": "Documentação GLPI · guia de apoio ITIL",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-form-publico-visibilidade-20261124",
+   "date": "2026-11-24",
+   "themes": [
+    "GLPI 11",
+    "ITSM"
+   ],
+   "title": "GLPI 11: atenção ao acesso público de formulários",
+   "summary": "Guia: a documentação do GLPI descreve acesso por link e opção para pessoas sem autenticação. Ao habilitar usuários não autenticados, usuários autenticados deixam de ver esse formulário.",
+   "impact": "Um formulário de primeiro acesso precisa ser testado nos dois estados e suas perguntas não devem exigir objetos inacessíveis a visitantes.",
+   "actions": [
+    "Revisar entidade, permissões e opção de acesso sem autenticação.",
+    "Testar abertura e envio em janela anônima e também com usuário autenticado.",
+    "Validar perguntas, destino criado e orientações ao usuário."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/administration/forms",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "google-oauth-redirect-mismatch-guia-20261124",
+   "date": "2026-11-24",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "title": "Google OAuth: como investigar erro de endereço de retorno",
+   "summary": "Guia: o Google exige que o redirect_uri enviado na autorização corresponda exatamente a um endereço autorizado no cliente OAuth; divergências geram redirect_uri_mismatch.",
+   "impact": "Mudanças no endereço público, proxy ou ambiente podem interromper a autenticação. A configuração depende da integração usada, sem presumir falha em um plugin específico.",
+   "actions": [
+    "Conferir o redirect_uri efetivamente enviado e o cliente OAuth utilizado.",
+    "Comparar protocolo, domínio, porta e caminho com a configuração autorizada.",
+    "Testar homologação e produção e evitar registrar códigos ou segredos nos logs."
+   ],
+   "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "source": "Google for Developers",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-mudanca-planejamento-guia-20261124",
+   "date": "2026-11-24",
+   "themes": [
+    "ITIL",
+    "ITSM",
+    "GLPI 11"
+   ],
+   "title": "ITIL: planejar e comunicar mudanças no serviço",
+   "summary": "Guia: a PeopleCert descreve a prática de habilitação de mudanças e a necessidade de planejar, monitorar e comunicar mudanças e seus cronogramas.",
+   "impact": "Ao atualizar GLPI ou PHP, uma mudança registrada ajuda a coordenar responsáveis, testes, janela e comunicação com usuários.",
+   "actions": [
+    "Registrar objetivo, riscos, responsáveis e janela de execução.",
+    "Documentar testes, backup e plano de retorno adequado ao ambiente.",
+    "Comunicar a janela e registrar o resultado após a validação."
+   ],
+   "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-change-enablement-3794",
+   "source": "PeopleCert · ITIL 4 · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "php-timezone-cache-ghsa-gr4f-20261123",
+   "date": "2026-11-23",
+   "themes": [
+    "Segurança",
+    "GLPI 11"
+   ],
+   "title": "PHP: falha crítica no cache de fuso horário exige atualização",
+   "summary": "O projeto PHP descreve corrupção de memória no cache de fusos horários que, em configurações afetadas, pode causar falha de processo e potencial execução remota de código.",
+   "impact": "O cenário exige condições específicas de registro de erro e inicialização. A presença do PHP no GLPI não confirma que uma instalação seja explorável; avalie a configuração efetiva e o advisory.",
+   "actions": [
+    "Inventariar as versões e configurações de PHP usadas pelos processos web.",
+    "Consultar o fornecedor sobre correções ou backports: upstream corrigido em 8.2.36, 8.3.37, 8.4.28 e 8.5.13.",
+    "Validar backup, homologar compatibilidade com GLPI e plugins, atualizar e reiniciar os serviços conforme o ambiente."
+   ],
+   "url": "https://github.com/php/php-src/security/advisories/GHSA-gr4f-wgx5-jpfv",
+   "source": "PHP · advisory oficial",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "php-backtrace-ghsa-8mjj-20261123",
+   "date": "2026-11-23",
+   "themes": [
+    "Segurança",
+    "GLPI 11"
+   ],
+   "title": "PHP 8.5: falha crítica depende da configuração dos rastreamentos",
+   "summary": "Uma falha no tratamento de argumentos em rastreamentos de métodos mágicos pode levar à execução de código no PHP 8.5. O projeto indica correção no PHP 8.5.13.",
+   "impact": "O ataque remoto demonstrado exige fatal_error_backtraces=1 e zend.exception_ignore_args=0. O php.ini-production define este último como 1 e impede o caminho demonstrado; a exposição do GLPI não está confirmada.",
+   "actions": [
+    "Conferir a versão e as diretivas efetivas no processo PHP que atende o servidor web.",
+    "Consultar a atualização ou o backport do fornecedor e o advisory para os pré-requisitos.",
+    "Validar backup e homologar GLPI, plugins e autenticação antes da atualização."
+   ],
+   "url": "https://github.com/php/php-src/security/advisories/GHSA-8mjj-2r7p-4hg2",
+   "source": "PHP · advisory oficial",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "itil5-experiencia-valor-20261123",
+   "date": "2026-11-23",
+   "themes": [
+    "ITIL",
+    "ITSM",
+    "GLPI 11"
+   ],
+   "title": "ITIL 5: avalie a experiência além do cumprimento do SLA",
+   "summary": "Guia de referência: artigo da comunidade PeopleCert destaca que um serviço pode cumprir metas formais e ainda dificultar as atividades dos usuários; recomenda ouvir usuários e melhorar continuamente.",
+   "impact": "Para a central de serviços, acompanhar somente prazos pode ocultar barreiras enfrentadas por estudantes e servidores. Combine os indicadores do GLPI com retorno dos usuários e análise do serviço.",
+   "actions": [
+    "Escolher um serviço e coletar retorno dos usuários sobre facilidade e impacto.",
+    "Comparar a experiência relatada com prazos e reincidência dos chamados.",
+    "Registrar uma melhoria, atribuir responsável e revisar o resultado com a equipe."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/the-new-itil-why-the-service-we-think-we-run-is-not-always-the-service-people-experience-2026-02-18",
+   "source": "PeopleCert Community · guia",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "php-fpm-request-smuggling-20261120",
+   "date": "2026-11-20",
+   "themes": [
+    "Segurança",
+    "GLPI 11"
+   ],
+   "title": "PHP-FPM: falha crítica exige revisão de conexões persistentes",
+   "summary": "O advisory descreve possível execução de código quando há reutilização da conexão FastCGI e um caminho da aplicação abre php://input sem consumi-lo completamente.",
+   "impact": "A exposição depende da configuração do proxy e do comportamento da aplicação; não há confirmação específica para toda instalação do GLPI.",
+   "actions": [
+    "Verificar se o proxy reutiliza conexões FastCGI e revisar caminhos da aplicação.",
+    "Aplicar a correção do PHP ou do fornecedor; enquanto isso, avaliar desativar a reutilização conforme o advisory.",
+    "Não expor o listener do PHP-FPM a redes não confiáveis e validar a configuração após mudanças."
+   ],
+   "url": "https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6",
+   "source": "PHP · advisory oficial",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "php-sessoes-arquivos-20261120",
+   "date": "2026-11-20",
+   "themes": [
+    "Segurança",
+    "GLPI 11"
+   ],
+   "title": "PHP: correção para falha na gravação de sessões em arquivos",
+   "summary": "O advisory descreve risco de execução de código quando uma gravação de sessão é interrompida e outras condições de exploração são satisfeitas.",
+   "impact": "A falha afeta o manipulador de sessões em arquivos; a exploração depende da influência sobre dados da sessão, interrupção da gravação e cadeia de objetos adequada.",
+   "actions": [
+    "Verificar o manipulador de sessões e consultar o advisory.",
+    "Atualizar PHP para a correção disponível pelo fornecedor, verificando backports.",
+    "Homologar sessões, login e logout após a atualização."
+   ],
+   "url": "https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp",
+   "source": "PHP · advisory oficial",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "itil-melhoria-continua-incidentes-guia",
+   "date": "2026-11-20",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL: conectar atendimento, incidentes e melhoria contínua",
+   "summary": "Guia de referência: a PeopleCert agrupa Service Desk, incidentes, problemas, requisições e monitoramento entre práticas relacionadas de suporte.",
+   "impact": "Examinar chamados recorrentes em conjunto permite identificar tendências e propor melhoria sem esperar que cada equipe atue isoladamente.",
+   "actions": [
+    "Revisar chamados repetidos por categoria e serviço.",
+    "Definir responsáveis por investigar causas e registrar ações de melhoria.",
+    "Acompanhar reincidência e compartilhar soluções validadas com o atendimento."
+   ],
+   "url": "https://www.peoplecert.org/help-and-support/faq-itil",
+   "source": "PeopleCert · referência",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "php-20261119-alerta",
+   "date": "2026-11-19",
+   "themes": [
+    "Segurança",
+    "GLPI 11"
+   ],
+   "title": "PHP: correções de segurança críticas disponíveis",
+   "summary": "O PHP disponibilizou correções nas versões 8.2.36, 8.3.37, 8.4.28 e 8.5.13. Os avisos descrevem cenários de execução de código que dependem das condições de cada falha e instalação.",
+   "impact": "Os avisos agora detalham falhas e suas condições específicas, incluindo cache de fuso horário e rastreamentos; consulte os alertas relacionados. Inventarie o PHP do servidor web e verifique correções ou backports do fornecedor. A presença do GLPI não comprova exploração.",
+   "actions": [
+    "Consultar os avisos do PHP e a versão efetiva dos processos web e CLI.",
+    "Verificar pacotes e correções de segurança do fornecedor, incluindo backports.",
+    "Validar backup, homologar compatibilidade do GLPI e plugins, atualizar e reiniciar os serviços conforme o ambiente."
+   ],
+   "url": "https://www.php.net/archive/2026.php",
+   "source": "PHP · comunicados oficiais",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "itil-governanca-ia-servicos-guia",
+   "date": "2026-11-19",
+   "themes": [
+    "ITIL",
+    "ITSM",
+    "Segurança"
+   ],
+   "title": "ITIL: supervisão e rastreabilidade no uso de IA no suporte",
+   "summary": "Guia da comunidade PeopleCert aborda governança de IA em serviços, incluindo supervisão humana e rastreabilidade das decisões.",
+   "impact": "Antes de usar IA na classificação ou resposta a chamados, a equipe pode definir quais dados serão enviados e quando um técnico deverá revisar o resultado.",
+   "actions": [
+    "Inventariar usos de IA e os dados encaminhados a fornecedores.",
+    "Definir revisão humana e tratamento de erros para decisões relevantes.",
+    "Registrar responsabilidades e revisar periodicamente os controles."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/ai-governance-in-service-management",
+   "source": "PeopleCert Community",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "glpi-plugins-backup-origem-guia",
+   "date": "2026-11-19",
+   "themes": [
+    "GLPI 11",
+    "Plugins",
+    "Segurança"
+   ],
+   "title": "Guia: preparar instalação ou atualização de plugins no GLPI",
+   "summary": "A documentação do GLPI recomenda backup do banco antes de instalar ou atualizar plugins e informa que a instalação pelo Marketplace prevalece quando há cópia manual do mesmo plugin.",
+   "impact": "Inventariar instalações duplicadas e validar a restauração reduz dúvidas sobre qual pacote está em uso e ajuda na recuperação se uma atualização falhar.",
+   "actions": [
+    "Fazer backup do banco e testar a restauração.",
+    "Inventariar versões, origem e cópias manuais e do Marketplace.",
+    "Consultar o mantenedor e homologar a versão exata antes da produção."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/configuration/plugins",
+   "source": "Documentação GLPI",
+   "priority": "Planejar",
+   "kind": "Guia"
+  },
+  {
+   "id": "govbr-https-callback-guia",
+   "date": "2026-11-19",
+   "themes": [
+    "gov.br",
+    "Segurança"
+   ],
+   "title": "gov.br: conferir HTTPS e retorno de autenticação",
+   "summary": "Guia de referência: o roteiro de integração do Login Único exige HTTPS na comunicação e descreve o retorno de um código após a autenticação.",
+   "impact": "Uma revisão de redirecionamentos e certificados ajuda a localizar falhas de acesso em homologação sem expor códigos ou credenciais nos registros.",
+   "actions": [
+    "Conferir HTTPS e certificado na aplicação e nos redirecionamentos.",
+    "Validar a URL de retorno cadastrada para cada ambiente.",
+    "Testar o fluxo completo e evitar registrar códigos ou credenciais em logs."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/iniciarintegracao.html",
+   "source": "Governo Federal · Login Único",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itsm-terceirizacao-sla-20261118",
+   "date": "2026-11-18",
+   "themes": [
+    "ITSM",
+    "GLPI 11"
+   ],
+   "title": "Gestão de serviços terceirizados: SLAs, acesso e reversibilidade",
+   "summary": "Artigo do projeto GLPI aborda controle de serviços terceirizados por meio de escopo, indicadores, documentação e planejamento de transição.",
+   "impact": "No GLPI, acordos de nível de serviço, chamados e contratos ajudam a acompanhar o fornecedor; é necessário alinhar regras e permissões às condições reais do contrato.",
+   "actions": [
+    "Definir escopo, responsabilidades e horários do atendimento.",
+    "Configurar calendários e níveis de serviço conforme o contrato e homologar prazos.",
+    "Revisar acesso do fornecedor, documentação e devolução dos dados ao término."
+   ],
+   "url": "https://www.glpi-project.org/en/it-outsourcing/",
+   "source": "GLPI · Teclib’",
+   "priority": "Planejar",
+   "kind": "Novidade"
+  },
+  {
+   "id": "itil-prioridade-impacto-urgencia-guia-20261118",
+   "date": "2026-11-18",
+   "themes": [
+    "ITIL",
+    "ITSM",
+    "GLPI 11"
+   ],
+   "title": "ITIL e GLPI: definir prioridade por impacto e urgência",
+   "summary": "Guia de referência: a documentação do GLPI descreve impacto, urgência e matriz de cálculo de prioridade no gerenciamento de chamados.",
+   "impact": "Uma matriz acordada com as equipes facilita priorização consistente; revisar critérios evita que chamados com a mesma urgência recebam tratamento inadequado.",
+   "actions": [
+    "Definir exemplos de impacto e urgência com os grupos de atendimento.",
+    "Revisar a matriz de prioridade e os perfis autorizados a alterar campos.",
+    "Testar incidentes e requisições em homologação e conferir prazos aplicados."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/assistance/tickets/ticketmanagement",
+   "source": "Documentação GLPI",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil5-transicao-certificacao-guia-20261118",
+   "date": "2026-11-18",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL 5: caminhos para quem possui certificação anterior",
+   "summary": "Guia de referência: a PeopleCert reconhece qualificações ITIL 4 como pré-requisitos para módulos avançados da versão 5; ITIL v3 Foundation não é pré-requisito para esses módulos.",
+   "impact": "Profissionais podem conferir a trilha aplicável à certificação que já possuem antes de planejar formação; a orientação para ITIL v3 Foundation é iniciar pelo Foundation da versão 5.",
+   "actions": [
+    "Inventariar as certificações individuais existentes.",
+    "Consultar os pré-requisitos e as opções de transição na PeopleCert.",
+    "Definir necessidades de formação conforme atividades e orçamento."
+   ],
+   "url": "https://www.peoplecert.org/help-and-support/faq-itil",
+   "source": "PeopleCert",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "itil-maturidade-20261112",
+   "date": "2026-11-17",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "ITIL 5: avaliar maturidade a partir do fluxo de valor",
+   "summary": "Artigo da comunidade PeopleCert propõe avaliar a maturidade pelo modelo operacional e pelos fluxos de valor, em vez de examinar cada prática isoladamente.",
+   "impact": "Mapear o caminho de um chamado permite localizar esperas, transferências e lacunas entre equipes antes de escolher melhorias.",
+   "actions": [
+    "Escolher um serviço e mapear sua jornada de ponta a ponta.",
+    "Identificar responsáveis, esperas e pontos de transferência.",
+    "Definir indicador e revisar resultados com a equipe."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/dont-start-with-the-34-practices-assess-it-maturity-through-the-itil-operating-model-2026-11-12",
+   "source": "PeopleCert Community",
+   "priority": "Planejar",
+   "kind": "Novidade"
+  },
+  {
+   "id": "itil5-praticas-guia",
+   "date": "2026-11-17",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "title": "Guia: o que mudou nas práticas do ITIL 5",
+   "summary": "Referência permanente: a PeopleCert informa que as 34 práticas permanecem em grande parte semelhantes, agora organizadas em dois grupos.",
+   "impact": "Para quem usa ITIL 4, a mudança orienta revisão do modelo de gestão; não exige substituir automaticamente processos existentes.",
+   "actions": [
+    "Comparar práticas atuais com os grupos de produto e serviço e de gestão geral.",
+    "Identificar adaptações úteis ao contexto da equipe.",
+    "Documentar decisões e medir resultados."
+   ],
+   "url": "https://www.peoplecert.org/help-and-support/faq-itil",
+   "source": "PeopleCert · referência permanente",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "ghsa-vvrg-vxmj-qhph",
+   "date": "2026-11-17",
+   "themes": [
+    "GLPI 11",
+    "Segurança"
+   ],
+   "title": "Advisory detalha exclusão indevida de conta administradora",
+   "summary": "Falha moderada permite que usuário com direitos de administração de usuários exclua conta administradora. Corrigida desde GLPI 11.0.12 e 12.0.1.",
+   "impact": "Revise instâncias anteriores às versões corrigidas e restrinja o direito de administração de usuários. A divulgação é nova; a correção foi lançada anteriormente. O advisory lista faixas afetadas de modo amplo, mas identifica explicitamente as versões corrigidas.",
+   "actions": [
+    "Conferir a versão instalada e planejar atualização para a correção mais recente da linha suportada.",
+    "Revisar quais perfis possuem direitos de administração de usuários.",
+    "Homologar permissões e procedimentos de recuperação da conta administrativa."
+   ],
+   "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-vvrg-vxmj-qhph",
+   "source": "GLPI · GitHub Security",
+   "priority": "Atenção",
+   "kind": "Alerta"
+  },
+  {
+   "id": "cancelsend-20261112",
+   "date": "2026-11-16",
+   "themes": [
+    "GLPI 11",
+    "Plugins",
+    "ITSM"
+   ],
+   "title": "CancelSend permite cancelar envios no GLPI 11 e 12",
+   "summary": "O plugin oferece uma janela de cancelamento para acompanhamentos, tarefas e soluções, com atraso configurável por entidade.",
+   "impact": "Pode reduzir envios equivocados pela equipe. O fornecedor informa inclusão a partir do plano Basic do GLPI Network ou Cloud; confira contratação e requisitos da versão do plugin antes de instalar.",
+   "actions": [
+    "Verificar disponibilidade e compatibilidade do pacote com a versão instalada.",
+    "Homologar atraso por entidade e envio imediato.",
+    "Testar acompanhamento, tarefa e solução e seus efeitos nas notificações."
+   ],
+   "url": "https://www.glpi-project.org/en/cancelsend-cancel-a-send-before-its-too-late/",
+   "source": "GLPI · Teclib’",
+   "priority": "Planejar",
+   "kind": "Novidade"
+  },
+  {
+   "id": "glpi-11013",
+   "date": "2026-11-12",
+   "themes": [
+    "GLPI 11",
+    "Segurança"
+   ],
+   "title": "GLPI 11.0.13: nova atualização de segurança",
+   "summary": "Correções de elevação de privilégios na API legada, desvio de consentimento OAuth, tomada de conta via dashboard incorporado, XSS em downloads e tomada de conta por sequestro de redefinição de senha, conforme notas da release no GitHub.",
+   "impact": "Priorize homologação e atualização. A falha do servidor OAuth não comprova vulnerabilidade específica nos plugins Google ou gov.br.",
+   "actions": [
+    "Validar backup e restauração.",
+    "Testar APIs, consentimento OAuth, dashboards, downloads e redefinição de senha.",
+    "Homologar login local, SSO e plugins na versão exata."
+   ],
+   "url": "https://www.glpi-project.org/en/glpi-12-0-2-and-11-0-13-are-available/",
+   "source": "GLPI · Teclib’",
+   "priority": "Atenção",
+   "kind": "Alerta"
+  },
+  {
+   "id": "carbon-140",
+   "date": "2026-11-12",
+   "themes": [
+    "Plugins",
+    "GLPI 11"
+   ],
+   "title": "Carbon 1.4.0 exige GLPI 12",
+   "summary": "O mantenedor orienta usuários do GLPI 11 a permanecer no Carbon 1.3.1.",
+   "impact": "Não atualizar Carbon para 1.4.0 em GLPI 11. Recursos de nuvem dependem de Cloud Inventory, disponível para assinantes.",
+   "actions": [
+    "Conferir versão do núcleo antes de atualizar.",
+    "Manter Carbon 1.3.1 no GLPI 11.",
+    "Homologar dependências e cálculo de impacto antes de migrar."
+   ],
+   "url": "https://www.glpi-project.org/en/plugin-carbon-140-for-glpi-has-been-released/",
+   "source": "GLPI · Teclib’",
+   "priority": "Atenção",
+   "kind": "Novidade"
+  },
+  {
+   "id": "moreoptions-20261105",
+   "date": "2026-11-12",
+   "themes": [
+    "GLPI 11",
+    "Plugins",
+    "ITSM"
+   ],
+   "title": "MoreOptions assume o lugar do Behavior",
+   "summary": "O sucessor do Behavior reúne automações de atribuição e regras para solução e encerramento de chamados no GLPI 11.",
+   "impact": "Revise regras de campos obrigatórios e de atribuição antes de trocar o plugin. Escalade continua em manutenção no GLPI 11; os recursos de escalonamento do MoreOptions para GLPI 12 não devem ser presumidos no 11.",
+   "actions": [
+    "Inventariar as regras atuais do Behavior.",
+    "Validar encerramento e atribuição em homologação.",
+    "Consultar requisitos da versão exata do plugin."
+   ],
+   "url": "https://www.glpi-project.org/en/moreoptions-behavior-successor/",
+   "source": "GLPI · Teclib’",
+   "priority": "Planejar",
+   "kind": "Novidade"
+  },
+  {
+   "id": "glpi-11012",
+   "date": "2026-11-12",
+   "themes": [
+    "GLPI 11",
+    "Segurança"
+   ],
+   "title": "GLPI 11.0.12 corrige falha crítica de autenticação externa",
+   "summary": "O comunicado oficial recomenda fortemente atualizar. A versão também corrige XSS e elevação de privilégios.",
+   "impact": "Priorize a análise da atualização em instâncias com autenticação externa. O aviso não afirma que todo plugin Google ou gov.br seja vulnerável: confira o advisory e a implementação utilizada.",
+   "actions": [
+    "Revisar changelog e avisos de segurança.",
+    "Preparar backup e testar restauração.",
+    "Homologar login local, Google, gov.br e permissões."
+   ],
+   "url": "https://www.glpi-project.org/en/two-new-glpi-versions-are-available-2/",
+   "source": "GLPI · Teclib’",
+   "priority": "Crítico",
+   "kind": "Alerta"
+  },
+  {
+   "id": "plugins-11011",
+   "date": "2026-11-12",
+   "themes": [
+    "GLPI 11",
+    "Plugins"
+   ],
+   "title": "11.0.11 corrigiu regressão ao carregar plugins",
+   "summary": "A versão 11.0.10 podia falhar ao carregar alguns plugins. A correção foi publicada no dia seguinte.",
+   "impact": "Não use 11.0.10 como destino de atualização. A correção do núcleo não certifica a compatibilidade de todos os plugins; valide cada pacote na versão de destino.",
+   "actions": [
+    "Conferir limites de versão declarados pelo mantenedor.",
+    "Testar ativação, formulários, tarefas automáticas e SSO."
+   ],
+   "url": "https://www.glpi-project.org/en/glpi-11-0-11-has-been-released/",
+   "source": "GLPI · Teclib’",
+   "priority": "Atenção",
+   "kind": "Histórico"
+  },
+  {
+   "id": "google-oidc",
+   "date": "2026-11-12",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "title": "Google: checklist de validação do OpenID Connect",
+   "summary": "Referência permanente: a documentação oficial descreve o fluxo no servidor e a validação de tokens de identidade.",
+   "impact": "Na homologação do SSO, confira redirect URI, state e validação de assinatura, emissor, audiência e expiração. Use a identidade estável do provedor para vincular contas.",
+   "actions": [
+    "Testar callback HTTPS e erros de consentimento.",
+    "Conferir a validação do ID token no backend.",
+    "Evitar registrar tokens e segredos em logs."
+   ],
+   "url": "https://developers.google.com/identity/openid-connect/openid-connect?hl=pt-br",
+   "source": "Google for Developers",
+   "priority": "Referência",
+   "kind": "Guia"
+  },
+  {
+   "id": "govbr-niveis",
+   "date": "2026-11-12",
+   "themes": [
+    "gov.br",
+    "Segurança"
+   ],
+   "title": "gov.br: atenção ao método de consulta de níveis",
+   "summary": "Referência permanente: o roteiro técnico indica consultar os níveis da conta no id_token; o método antigo permanece apenas por compatibilidade.",
+   "impact": "Revise plugins e integrações próprios antes de depender de endpoints antigos. Não há confirmação de compatibilidade de um plugin específico neste painel.",
+   "actions": [
+    "Conferir o Passo 9 do roteiro oficial.",
+    "Testar contas e níveis exigidos pela instituição.",
+    "Validar acesso de rede ao provedor e retorno HTTPS."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/iniciarintegracao.html",
+   "source": "Governo Federal · Login Único",
+   "priority": "Referência",
+   "kind": "Guia"
+  }
+ ],
+ "versions": [
+  {
+   "version": "GLPI 11.0.14",
+   "status": "Priorizar homologação",
+   "detail": "Corrige cinco falhas de alta gravidade; validar segurança e plugins antes da produção.",
+   "url": "https://github.com/glpi-project/glpi/releases/tag/11.0.14"
+  },
+  {
+   "version": "GLPI 12.0.3",
+   "status": "Priorizar homologação",
+   "detail": "Correções de segurança na linha 12; validar migração, integrações e plugins.",
+   "url": "https://github.com/glpi-project/glpi/releases/tag/12.0.3"
+  },
+  {
+   "version": "GLPI 11.0.13",
+   "status": "Correção posterior disponível",
+   "detail": "Substituída pela 11.0.14, que corrige novas falhas de segurança.",
+   "url": "https://www.glpi-project.org/en/glpi-12-0-2-and-11-0-13-are-available/"
+  },
+  {
+   "version": "GLPI 12.0.2",
+   "status": "Correção posterior disponível",
+   "detail": "Substituída pela 12.0.3, que corrige novas falhas de segurança.",
+   "url": "https://www.glpi-project.org/en/glpi-12-0-2-and-11-0-13-are-available/"
+  },
+  {
+   "version": "GLPI 11.0.10",
+   "status": "Evitar como destino",
+   "detail": "Regressão ao carregar alguns plugins.",
+   "url": "https://www.glpi-project.org/en/glpi-11-0-11-has-been-released/"
+  },
+  {
+   "version": "GLPI 11.0.11",
+   "status": "Correção intermediária",
+   "detail": "Corrige a regressão de plugins; há atualização de segurança posterior.",
+   "url": "https://www.glpi-project.org/en/glpi-11-0-11-has-been-released/"
+  },
+  {
+   "version": "GLPI 11.0.12",
+   "status": "Correção posterior disponível",
+   "detail": "Correções posteriores estão disponíveis na linha 11; priorize homologar a versão corrigida mais recente.",
+   "url": "https://www.glpi-project.org/en/two-new-glpi-versions-are-available-2/"
+  },
+  {
+   "version": "GLPI 12.0.1",
+   "status": "Outra versão principal",
+   "detail": "Também recebeu correções. Migração exige homologação própria.",
+   "url": "https://www.glpi-project.org/en/two-new-glpi-versions-are-available-2/"
+  }
+ ]
+}
