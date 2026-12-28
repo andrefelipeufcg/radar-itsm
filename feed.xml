@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Radar ITSM — novidades</title><link>https://andrefelipeufcg.github.io/radar-itsm/</link><description>Novidades e alertas de GLPI e gestão de serviços de TI, com fontes oficiais.</description><language>pt-BR</language>
+<item><title>PHP: cinco falhas críticas corrigidas nas linhas 8.2 a 8.6</title><link>https://andrefelipeufcg.github.io/radar-itsm/?item=php-correcoes-criticas-ghsa-2pc2-20261228</link><guid isPermaLink="false">radar-itsm:php-correcoes-criticas-ghsa-2pc2-20261228</guid><pubDate>Mon, 28 Dec 2026 15:03:33 GMT</pubDate><description>O projeto PHP publicou versões de segurança para todas as linhas suportadas: 8.2.37, 8.3.38, 8.4.29, 8.5.14 e 8.6.1. A mais grave permite injeção de SQL quando a conexão com o MySQL usa o conjunto de caracteres gb18030.
 
+Impacto: As falhas críticas dependem de configurações específicas: conjunto de caracteres ou localidade multibyte legada, PHP como módulo do Apache em certos cenários de inclusão ou de página de erro, ou JIT do OPcache ativo. Conexões em utf8mb4 não são afetadas pela falha de SQL. Não há confirmação de exploração específica no GLPI.
+
+Checklist: Conferir a versão do PHP no servidor web e no CLI e comparar com a versão corrigida da linha ou com o pacote do fornecedor.; Verificar o conjunto de caracteres da conexão com o banco, o uso de mod_php, a página de ErrorDocument do Apache e a opção opcache.jit.; Se o PDO usar a biblioteca cliente do MySQL, atualizar também essa biblioteca.; Homologar com backup: login local, Google e gov.br, formulários, APIs, plugins e ações automáticas.
+
+Fonte oficial: https://www.php.net/archive/2026.php</description></item>
+<item><title>GLPI Agent 1.22 corrige falha de segurança e melhora o inventário</title><link>https://andrefelipeufcg.github.io/radar-itsm/?item=glpi-agent-122-20261228</link><guid isPermaLink="false">radar-itsm:glpi-agent-122-20261228</guid><pubDate>Mon, 28 Dec 2026 15:03:33 GMT</pubDate><description>A nova versão do agente corrige uma falha de severidade média: módulos do servidor HTTP embutido guardavam sem limite registros já expirados do controle de requisições. Também corrige o inventário por SNMPv3 e uma falha da tarefa Collect com versões recentes do plugin GLPI Inventory.
+
+Impacto: A atualização interessa principalmente a quem usa os módulos de proxy, servidor de inventário ou autenticação básica do agente, além de descoberta de rede e coleta de registro do Windows. Os pacotes RPM passam a ser assinados, o que pode exigir ajuste na instalação automatizada.
+
+Checklist: Inventariar as versões do agente e identificar quais usam os módulos do servidor HTTP.; Homologar a atualização em Windows, Linux e macOS, conferindo se a configuração foi mantida.; Testar inventário completo e remoto, descoberta SNMPv3, Deploy e Collect.; Importar e conferir a chave pública do projeto antes de distribuir os pacotes RPM.
+
+Fonte oficial: https://www.glpi-project.org/en/glpi-agent-1-22-release/</description></item>
 </channel></rss>

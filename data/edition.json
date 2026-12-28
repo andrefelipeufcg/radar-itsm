@@ -1,9 +1,98 @@
 {
- "checkedAt": "2026-12-10T10:46:03.605Z",
- "edition": "2026-12-07",
+ "checkedAt": "2026-12-28T15:03:33Z",
+ "edition": "2026-12-28",
  "status": "Curadoria verificada com limitações",
- "note": "Correção: a consulta pela ferramenta de pesquisa web falhou para os repositórios de plugins; acesso aos arquivos setup.php dos três foi confirmado posteriormente pelo conector GitHub. Essa leitura não constitui teste completo nem comprova compatibilidade. Os alertas de GLPI e PHP permanecem; consulte o fornecedor dos pacotes quanto a correções retroportadas.",
+ "note": "Retomada do Radar em novo endereço. O alerta de PHP recupera correções publicadas durante a pausa das atualizações, fora da janela de 7 dias. Nenhuma versão nova do GLPI foi localizada nas consultas. O detalhamento de versões por ramo do PHP e o código dos plugins govbrsso e glpisqlforms não puderam ser consultados; isso não indica ausência de mudanças. Não foi confirmada novidade recente em plugins gratuitos nem na autenticação Google.",
  "items": [
+  {
+   "id": "php-correcoes-criticas-ghsa-2pc2-20261228",
+   "themes": [
+    "Segurança",
+    "GLPI 11",
+    "Plugins"
+   ],
+   "kind": "Alerta",
+   "priority": "Crítico",
+   "title": "PHP: cinco falhas críticas corrigidas nas linhas 8.2 a 8.6",
+   "summary": "O projeto PHP publicou versões de segurança para todas as linhas suportadas: 8.2.37, 8.3.38, 8.4.29, 8.5.14 e 8.6.1. A mais grave permite injeção de SQL quando a conexão com o MySQL usa o conjunto de caracteres gb18030.",
+   "impact": "As falhas críticas dependem de configurações específicas: conjunto de caracteres ou localidade multibyte legada, PHP como módulo do Apache em certos cenários de inclusão ou de página de erro, ou JIT do OPcache ativo. Conexões em utf8mb4 não são afetadas pela falha de SQL. Não há confirmação de exploração específica no GLPI.",
+   "actions": [
+    "Conferir a versão do PHP no servidor web e no CLI e comparar com a versão corrigida da linha ou com o pacote do fornecedor.",
+    "Verificar o conjunto de caracteres da conexão com o banco, o uso de mod_php, a página de ErrorDocument do Apache e a opção opcache.jit.",
+    "Se o PDO usar a biblioteca cliente do MySQL, atualizar também essa biblioteca.",
+    "Homologar com backup: login local, Google e gov.br, formulários, APIs, plugins e ações automáticas."
+   ],
+   "url": "https://www.php.net/archive/2026.php",
+   "source": "PHP · comunicado e advisory oficiais",
+   "date": "2026-12-28",
+   "publishedAt": "2026-12-28T15:03:33Z"
+  },
+  {
+   "id": "glpi-agent-122-20261228",
+   "themes": [
+    "GLPI 11",
+    "Segurança",
+    "ITSM"
+   ],
+   "kind": "Novidade",
+   "priority": "Atenção",
+   "title": "GLPI Agent 1.22 corrige falha de segurança e melhora o inventário",
+   "summary": "A nova versão do agente corrige uma falha de severidade média: módulos do servidor HTTP embutido guardavam sem limite registros já expirados do controle de requisições. Também corrige o inventário por SNMPv3 e uma falha da tarefa Collect com versões recentes do plugin GLPI Inventory.",
+   "impact": "A atualização interessa principalmente a quem usa os módulos de proxy, servidor de inventário ou autenticação básica do agente, além de descoberta de rede e coleta de registro do Windows. Os pacotes RPM passam a ser assinados, o que pode exigir ajuste na instalação automatizada.",
+   "actions": [
+    "Inventariar as versões do agente e identificar quais usam os módulos do servidor HTTP.",
+    "Homologar a atualização em Windows, Linux e macOS, conferindo se a configuração foi mantida.",
+    "Testar inventário completo e remoto, descoberta SNMPv3, Deploy e Collect.",
+    "Importar e conferir a chave pública do projeto antes de distribuir os pacotes RPM."
+   ],
+   "url": "https://www.glpi-project.org/en/glpi-agent-1-22-release/",
+   "source": "GLPI · comunicado e changelog oficiais",
+   "date": "2026-12-28",
+   "publishedAt": "2026-12-28T15:03:33Z"
+  },
+  {
+   "id": "itil4-encerramento-planejamento-20261228",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "kind": "Guia",
+   "priority": "Planejar",
+   "title": "ITIL 4: inclua o encerramento dos módulos no plano de capacitação",
+   "summary": "Referência permanente: a PeopleCert informa que o plano atual é encerrar todos os módulos do ITIL 4 em 31 de dezembro de 2027. Até lá, a versão 4 convive com a versão 5.",
+   "impact": "Equipes com trilhas do ITIL 4 em andamento têm um prazo para concluir ou migrar. Quem já possui o Foundation do ITIL 4 não precisa refazê-lo para avançar na versão 5, e o curso de ponte é opcional. A data é um plano e pode mudar.",
+   "actions": [
+    "Levantar quem está no meio de uma trilha do ITIL 4 e o que falta concluir.",
+    "Decidir, por pessoa, entre concluir a trilha atual e seguir para os módulos da versão 5.",
+    "Conferir a validade dos vouchers antes de comprar exames e revisar o plano a cada semestre."
+   ],
+   "url": "https://www.peoplecert.org/help-and-support/faq-itil",
+   "source": "PeopleCert · referência permanente",
+   "date": "2026-12-28",
+   "publishedAt": "2026-12-28T15:03:33Z"
+  },
+  {
+   "id": "govbr-amr-segundo-fator-20261228",
+   "themes": [
+    "gov.br",
+    "Segurança",
+    "Plugins"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "gov.br: identifique o uso de segundo fator pelo campo amr",
+   "summary": "Referência permanente: o roteiro do Login Único explica que o campo amr dos tokens lista os métodos usados na autenticação. O valor mfa indica conta com segundo fator ativado.",
+   "impact": "O dado ajuda a diferenciar acessos em integrações que tratam informações sensíveis. O roteiro avisa que novos valores podem surgir, então uma lista fechada pode bloquear usuários legítimos. O comportamento de plugins específicos não foi verificado.",
+   "actions": [
+    "Validar a assinatura do token com a chave pública do provedor antes de ler o campo amr.",
+    "Tratar valores desconhecidos sem interromper o login e registrá-los para análise, sem gravar o token.",
+    "Testar em homologação contas com e sem segundo fator, certificado digital e acesso por banco."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/iniciarintegracao.html",
+   "source": "Governo Federal · Login Único",
+   "date": "2026-12-28",
+   "publishedAt": "2026-12-28T15:03:33Z"
+  },
   {
    "id": "php-migracao-82-83-20261210",
    "date": "2026-12-10",
@@ -439,7 +528,7 @@
     "Plugins"
    ],
    "title": "PHP 8.2: planeje o fim do suporte oficial de segurança",
-   "summary": "O suporte de segurança do projeto PHP para a linha 8.2 termina em 31 de dezembro de 2026. Até lá, a linha recebe apenas correções críticas conforme a política do projeto.",
+   "summary": "O suporte de segurança do projeto PHP para a linha 8.2 termina em 31 de dezembro de 2026. A versão 8.2.37 é a correção mais recente localizada dessa linha.",
    "impact": "Servidores GLPI e plugins que usam PHP 8.2 precisam de planejamento para manter correções após o prazo. Distribuições ou fornecedores podem oferecer suporte próprio ou backports; confirme as condições e datas com o fornecedor.",
    "actions": [
     "Inventariar versões PHP do servidor web, CLI e extensões e confirmar a política de suporte do fornecedor.",
@@ -448,7 +537,7 @@
    ],
    "url": "https://www.php.net/supported-versions.php",
    "source": "PHP · versões suportadas",
-   "priority": "Atenção",
+   "priority": "Crítico",
    "kind": "Alerta"
   },
   {
