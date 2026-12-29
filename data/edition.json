@@ -1,9 +1,122 @@
 {
- "checkedAt": "2026-12-28T15:03:33Z",
+ "checkedAt": "2026-12-29T08:02:29Z",
  "edition": "2026-12-28",
  "status": "Curadoria verificada com limitações",
- "note": "Retomada do Radar em novo endereço. O alerta de PHP recupera correções publicadas durante a pausa das atualizações, fora da janela de 7 dias. Nenhuma versão nova do GLPI foi localizada nas consultas. O detalhamento de versões por ramo do PHP e o código dos plugins govbrsso e glpisqlforms não puderam ser consultados; isso não indica ausência de mudanças. Não foi confirmada novidade recente em plugins gratuitos nem na autenticação Google.",
+ "note": "Destaque para oito falhas em plugins do GLPI registradas publicamente na última semana: sete com correção disponível e uma sem correção localizada. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. O suporte oficial de segurança do PHP 8.2 termina em 31 de dezembro de 2026. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br e ITIL; esses temas trazem guias. Não puderam ser consultados: os avisos originais dos plugins no GitHub (os dados vêm dos registros públicos de CVE), a página atual de segurança do GLPI e os repositórios dos plugins glpinewentity, govbrsso e glpisqlforms. A lista de versões do GLPI no GitHub só abriu em cópia antiga; a conferência usou o blog e o fórum oficiais. Falha de consulta não indica ausência de mudanças.",
  "items": [
+  {
+   "id": "glpi-plugins-sete-cves-20261229",
+   "themes": [
+    "Plugins",
+    "GLPI 11",
+    "Segurança"
+   ],
+   "kind": "Alerta",
+   "priority": "Atenção",
+   "title": "Sete plugins do GLPI têm falhas de alta gravidade já corrigidas",
+   "summary": "Foram publicados registros de CVE para sete plugins. Versões corrigidas: GenericObject 2.14.15, Escalade 2.9.20 e 2.10.4, OAuth IMAP 1.5.3, Formcreator 2.13.11, Fields 1.24.1, Order 2.12.8 e TreeView 1.20.2. Quem usa versão anterior na mesma linha deve atualizar.",
+   "impact": "A falha do GenericObject permite executar código no servidor, mas exige conta autorizada a alterar tipos de objeto e atinge as versões 2.12.0 a 2.14.14, compatíveis com o GLPI 10. No Escalade, um usuário com acesso limitado a um chamado pode cloná-lo, vinculá-lo e incluir atores sem permissão. Nos outros cinco, quem tem privilégio de edição pode gravar um script que roda no navegador de outras pessoas: OAuth IMAP 1.5.0 a 1.5.2, Formcreator 2.9.0 a 2.13.10, Fields 1.24.0 e anteriores, Order 2.12.7 e anteriores e TreeView 1.20.1. Nenhuma exploração conhecida foi indicada nos registros do Escalade, do Order e do TreeView. Outros plugins não devem ser considerados afetados por isso.",
+   "actions": [
+    "Listar os plugins instalados, inclusive os desativados, e comparar cada versão com a corrigida (CVE-2026-52728, 50531, 61796, 46422, 50537, 50535 e 50533).",
+    "Escolher a versão mais recente compatível com a sua linha do GLPI; ela pode ser posterior à que trouxe a correção.",
+    "Até atualizar, revisar quem pode administrar tipos de objeto, formulários, campos adicionais e autorizações OAuth.",
+    "Fazer backup do banco e dos arquivos e atualizar primeiro em homologação.",
+    "Testar abertura de formulários, clonagem e escalonamento de chamados com perfil restrito, coleta de e-mail por OAuth, campos adicionais e uso das APIs."
+   ],
+   "url": "https://cveinfo.dev/other/pluginsglpi",
+   "source": "Registros públicos de CVE · plugins GLPI",
+   "date": "2026-12-29",
+   "publishedAt": "2026-12-29T08:02:29Z"
+  },
+  {
+   "id": "datainjection-2170-cve-20261229",
+   "themes": [
+    "Plugins",
+    "GLPI 11",
+    "Segurança"
+   ],
+   "kind": "Alerta",
+   "priority": "Atenção",
+   "title": "Data Injection: falha de permissão ainda sem correção localizada",
+   "summary": "A CVE-2026-157264 atinge o plugin de importação de CSV até a versão 2.17.0. Um usuário com direito de uso do plugin pode importar dados com o modelo privado de outra pessoa. O relato segue aberto no repositório oficial, sem versão corrigida indicada na consulta.",
+   "impact": "O risco é a criação ou alteração indevida de registros no GLPI por quem já tem conta e direito de uso do plugin. A gravidade é média, e o registro informa que há demonstração pública da falha. O relato foi feito com GLPI 12.0.3 e plugin 2.17.0; o registro considera afetadas também as versões anteriores.",
+   "actions": [
+    "Verificar se o plugin está instalado e qual é a versão.",
+    "Restringir o direito de uso aos perfis que realmente importam dados e desativar o plugin se ele não estiver em uso.",
+    "Revisar os modelos privados e conferir no histórico as criações e alterações em massa recentes.",
+    "Acompanhar o relato oficial e, quando houver correção, testar em homologação a importação com dois usuários, modelos públicos e privados e entidades diferentes."
+   ],
+   "url": "https://github.com/pluginsGLPI/datainjection/issues/735",
+   "source": "Data Injection · relato no repositório oficial",
+   "date": "2026-12-29",
+   "publishedAt": "2026-12-29T08:02:29Z"
+  },
+  {
+   "id": "govbr-relogio-credenciais-20261229",
+   "themes": [
+    "gov.br",
+    "ITSM"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "gov.br: confira relógio e credenciais quando o login falhar",
+   "summary": "Referência permanente: o roteiro do Login Único associa o erro invalid_id_token à data e hora incorretas do servidor. Já invalid_client e respostas 401 podem vir de credencial errada ou de espaço e quebra de linha copiados junto com ela.",
+   "impact": "São causas simples que podem ser descartadas antes de investigar o código da integração. O exemplo de espaço excedente no roteiro trata do eSUS, mas a conferência serve para outras integrações. Não foi verificado defeito em plugin específico.",
+   "actions": [
+    "Conferir data, hora, fuso e sincronização NTP do servidor web e dos contêineres.",
+    "Comparar o client_id com o cadastrado e procurar %20 após ele na URL de erro, sinal de espaço excedente.",
+    "Regravar o client_secret sem espaços nem quebra de linha, sem expô-lo em chamados ou logs.",
+    "Testar em homologação o login completo, o retorno ao GLPI e a mensagem exibida quando a credencial é inválida."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/erroscomuns.html",
+   "source": "Governo Federal · Login Único",
+   "date": "2026-12-29",
+   "publishedAt": "2026-12-29T08:02:29Z"
+  },
+  {
+   "id": "google-autenticacao-autorizacao-20261229",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "Google: separe o login da autorização de acesso a dados",
+   "summary": "Referência permanente: a documentação do Google trata como fluxos distintos identificar o usuário e obter consentimento para acessar dados. Cada um tem chamadas próprias na biblioteca web.",
+   "impact": "Em um ambiente GLPI, entrar com a conta Google e ler uma caixa de e-mail são necessidades diferentes. Separá-las ajuda a pedir menos permissões e a localizar a origem de uma falha. A forma de configurar depende do plugin e da versão em uso.",
+   "actions": [
+    "Listar as integrações Google do ambiente e classificar cada uma como login ou acesso a dados.",
+    "Conferir os escopos solicitados e retirar os que não são necessários para a finalidade.",
+    "Registrar o responsável e o cliente OAuth de cada integração.",
+    "Testar em homologação o login, a recusa de consentimento, a revogação do acesso e a coleta de e-mail separadamente."
+   ],
+   "url": "https://developers.google.com/identity/oauth2/web/guides/overview",
+   "source": "Google · documentação oficial",
+   "date": "2026-12-29",
+   "publishedAt": "2026-12-29T08:02:29Z"
+  },
+  {
+   "id": "itil-catalogo-incidente-requisicao-20261229",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "ITIL: use o catálogo para tirar pedidos da fila de incidentes",
+   "summary": "Um artigo da comunidade ITIL da PeopleCert relaciona pedidos simples abertos como incidentes, como troca de senha ou solicitação de equipamento, a catálogos que não mostram ao usuário um caminho claro.",
+   "impact": "Quando pedidos e falhas dividem a mesma fila, incidentes reais podem esperar mais e os indicadores perdem sentido. Melhorar o catálogo atua na causa, em vez de depender só da reclassificação pela equipe. O artigo expressa a visão do autor.",
+   "actions": [
+    "Separar uma amostra recente de incidentes e contar quantos eram, na prática, requisições.",
+    "Criar ou revisar os itens de catálogo dos pedidos mais frequentes, com nomes que o usuário reconheça.",
+    "No GLPI, conferir tipo, categoria, SLA e grupo responsável definidos por formulário e testar em homologação com perfil de autoatendimento.",
+    "Comparar após um mês o volume reclassificado e o tempo de atendimento dos incidentes reais."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/itil-ai-and-service-request-management-building-the-catalogue-that-fixes-your-service-desk",
+   "source": "PeopleCert Community · artigo de opinião",
+   "date": "2026-12-29",
+   "publishedAt": "2026-12-29T08:02:29Z"
+  },
   {
    "id": "php-correcoes-criticas-ghsa-2pc2-20261228",
    "themes": [
