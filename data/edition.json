@@ -1,9 +1,145 @@
 {
- "checkedAt": "2026-12-29T08:02:29Z",
+ "checkedAt": "2026-12-30T08:01:53Z",
  "edition": "2026-12-28",
  "status": "Curadoria verificada com limitações",
- "note": "Destaque para oito falhas em plugins do GLPI registradas publicamente na última semana: sete com correção disponível e uma sem correção localizada. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. O suporte oficial de segurança do PHP 8.2 termina em 31 de dezembro de 2026. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br e ITIL; esses temas trazem guias. Não puderam ser consultados: os avisos originais dos plugins no GitHub (os dados vêm dos registros públicos de CVE), a página atual de segurança do GLPI e os repositórios dos plugins glpinewentity, govbrsso e glpisqlforms. A lista de versões do GLPI no GitHub só abriu em cópia antiga; a conferência usou o blog e o fórum oficiais. Falha de consulta não indica ausência de mudanças.",
+ "note": "Destaque para duas falhas em exploração ativa segundo a CISA, agência de cibersegurança dos EUA: uma no plugin GenericObject, para GLPI 10, e outra no GLPI anterior à 9.5.2. O alerta de ontem sobre plugins foi corrigido: para o GenericObject, o destino passa a ser a versão 2.14.16. O suporte oficial de segurança do PHP 8.2 termina amanhã, 31 de dezembro de 2026. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br e ITIL; esses temas trazem guias. Não puderam ser consultados: a página original do alerta da CISA e os avisos do GenericObject no GitHub (os dados vêm de fontes secundárias que os citam e concordam entre si), a página de segurança do GLPI, o arquivo de notícias do PHP e a situação atual dos repositórios glpinewentity, govbrsso e glpisqlforms. As listas de versões do GLPI e do Data Injection no GitHub só abriram em cópias antigas. O artigo de ITIL abriu apenas em parte. Falha de consulta não indica ausência de mudanças.",
  "items": [
+  {
+   "id": "genericobject-exploracao-ativa-20261230",
+   "themes": [
+    "Plugins",
+    "Segurança"
+   ],
+   "kind": "Alerta",
+   "priority": "Crítico",
+   "title": "GenericObject: falha em exploração ativa; atualize para a 2.14.16",
+   "summary": "A CISA, agência de cibersegurança dos EUA, incluiu a CVE-2026-52728 em seu catálogo de falhas exploradas. Ela atinge o plugin GenericObject 2.12.0 a 2.14.14, usado com o GLPI 10. A 2.14.15 corrige essa falha, mas mantém outras duas que dispensam login; a 2.14.16 corrige as três.",
+   "impact": "Um invasor pode executar código no servidor do GLPI. Sozinha, a CVE exige conta com direito de alterar tipos de objeto, mas a CISA relata o uso combinado com outra falha de autorização, sem necessidade de login. A agência não identificou essa segunda falha. O GLPI 11 e o 12 não são atingidos por esta CVE. Atualizar só o GLPI não corrige o plugin.",
+   "actions": [
+    "Conferir se o GenericObject está instalado e em qual versão, inclusive em servidores antigos e de homologação.",
+    "No GLPI 10, instalar a 2.14.16 com prioridade; se não for possível agora, retirar o servidor da internet e remover os arquivos do plugin após backup.",
+    "Se havia versão vulnerável exposta, procurar tipos de objeto desconhecidos ou renomeados e arquivos PHP recentes na pasta do plugin. Havendo indício, preservar os logs, isolar o servidor e trocar as credenciais.",
+    "Em homologação, testar abertura e edição dos objetos personalizados, permissões por perfil, vínculo com chamados e APIs.",
+    "Planejar a ida para o GLPI 11, que já tem ativos personalizados nativos, e desinstalar o plugin depois de migrar e conferir os dados."
+   ],
+   "url": "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/",
+   "source": "IT-Connect · com base em alerta da CISA",
+   "date": "2026-12-30",
+   "publishedAt": "2026-12-30T08:01:53Z"
+  },
+  {
+   "id": "glpi-anterior-952-exploracao-20261230",
+   "themes": [
+    "Segurança",
+    "ITSM"
+   ],
+   "kind": "Alerta",
+   "priority": "Crítico",
+   "title": "GLPI anterior à 9.5.2: falha antiga está sendo explorada",
+   "summary": "A CISA também incluiu a CVE-2020-15175 no catálogo de falhas exploradas. Ela permite apagar, sem login, o arquivo .htaccess que protege a pasta files do GLPI. A correção existe desde a versão 9.5.2.",
+   "impact": "Sem essa proteção, logs e sessões podem ficar acessíveis pela web, e o token de sessão de um administrador pode ser roubado. O risco está em instalações esquecidas: servidores legados, cópias de teste e ambientes mantidos só para consulta. Versões a partir da 9.5.2 já trazem a correção desta falha, mas podem ter outras pendentes.",
+   "actions": [
+    "Localizar todas as instalações do GLPI, incluindo as desativadas, e anotar a versão de cada uma.",
+    "Retirar imediatamente da internet as anteriores à 9.5.2 e planejar a migração para uma linha com suporte.",
+    "Verificar se o .htaccess da pasta files existe e se o servidor web o respeita; a ausência dele é sinal de possível ataque.",
+    "Testar de fora da rede se arquivos de log e de sessão são recusados pelo servidor.",
+    "Havendo suspeita, preservar evidências, encerrar as sessões, trocar senhas e chaves de API e revisar as contas administradoras."
+   ],
+   "url": "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/",
+   "source": "IT-Connect · com base em alerta da CISA",
+   "date": "2026-12-30",
+   "publishedAt": "2026-12-30T08:01:53Z"
+  },
+  {
+   "id": "glpi-clientes-oauth-api-20261230",
+   "themes": [
+    "GLPI 11",
+    "Segurança"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "GLPI 11: crie um cliente OAuth para cada integração",
+   "summary": "Referência permanente: desde o GLPI 11, o menu Configurar permite cadastrar clientes OAuth para o acesso às APIs. Cada cliente tem identificador, segredo, tipo de concessão, escopos e, se desejado, restrição por endereço IP.",
+   "impact": "Separar os clientes permite revogar uma integração sem derrubar as demais e limita o alcance de um segredo vazado. Há escopos distintos para API, dados do usuário, e-mail, inventário, status e GraphQL. Não confunda esse recurso com o login por Google ou gov.br, que é outra configuração.",
+   "actions": [
+    "Listar as integrações que usam a API e definir um responsável para cada uma.",
+    "Usar credenciais de cliente entre sistemas e código de autorização quando houver usuário; evitar a concessão por senha sempre que possível.",
+    "Marcar somente os escopos necessários, restringir os IPs e conferir as URLs de retorno.",
+    "Copiar o segredo na criação e guardá-lo em cofre: a documentação do agente avisa que ele aparece uma única vez.",
+    "Em homologação, testar escopo permitido e negado, IP não autorizado, segredo inválido e envio de inventário pelo agente."
+   ],
+   "url": "https://help.glpi-project.org/documentation/modules/configuration/oauth-clients",
+   "source": "GLPI · documentação oficial",
+   "date": "2026-12-30",
+   "publishedAt": "2026-12-30T08:01:53Z"
+  },
+  {
+   "id": "govbr-exigir-segundo-fator-20261230",
+   "themes": [
+    "gov.br",
+    "Segurança"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "gov.br: escolha entre verificar ou exigir o segundo fator",
+   "summary": "Referência permanente: o roteiro do Login Único descreve dois caminhos. O sistema pode ler o token e orientar quem entrou sem segundo fator, ou o serviço pode solicitar que o gov.br o exija para todo acesso daquele client ID.",
+   "impact": "A exigência na origem dispensa a checagem no sistema como barreira principal, mas pede o segundo fator em todos os acessos, mesmo em dispositivo confiável. Isso pode aumentar os chamados de suporte. A mudança vale para o client ID inteiro, e não para um perfil do GLPI.",
+   "actions": [
+    "Avaliar se o serviço trata dados que justificam o segundo fator obrigatório.",
+    "Para serviços em produção, solicitar a configuração pelo atendimento de pós-integração do gov.br.",
+    "Testar antes em homologação contas com e sem segundo fator, cancelamento do login e retorno ao GLPI.",
+    "Preparar a central com orientações de ativação e um caminho alternativo para quem não conseguir entrar."
+   ],
+   "url": "https://acesso.gov.br/roteiro-tecnico/presenca2faautenticacao.html",
+   "source": "Governo Federal · Login Único",
+   "date": "2026-12-30",
+   "publishedAt": "2026-12-30T08:01:53Z"
+  },
+  {
+   "id": "google-projetos-teste-producao-20261230",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "Google: separe os projetos de teste e de produção do login",
+   "summary": "Referência permanente: o Google recomenda projetos distintos no Google Cloud para testes e produção, além de um e-mail de suporte genérico na tela de consentimento, em vez de um endereço pessoal.",
+   "impact": "Com projetos separados, uma alteração feita para homologar o login no GLPI não afeta os usuários reais, e o segredo de teste não abre a produção. O e-mail de equipe evita perder contato quando alguém muda de função. O modo de configurar depende do plugin utilizado.",
+   "actions": [
+    "Conferir se homologação e produção usam o mesmo cliente OAuth e, se for o caso, separá-los.",
+    "Cadastrar em cada projeto apenas as URLs de retorno do respectivo ambiente.",
+    "Trocar e-mails pessoais por um endereço de equipe e revisar quem administra os projetos.",
+    "Testar em homologação login, conta sem permissão e retorno ao GLPI antes de alterar a produção."
+   ],
+   "url": "https://developers.google.com/identity/siwg/best-practices",
+   "source": "Google · documentação oficial",
+   "date": "2026-12-30",
+   "publishedAt": "2026-12-30T08:01:53Z"
+  },
+  {
+   "id": "itil-entrada-producao-valor-20261230",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "ITIL: avalie a entrada em produção pelo resultado para o usuário",
+   "summary": "Um artigo da comunidade ITIL da PeopleCert, baseado em operações de transporte, defende que concluir a implantação é só o começo: o sucesso depende de o serviço funcionar para quem o usa todos os dias. O autor também defende envolver cedo a equipe de operação.",
+   "impact": "Em uma atualização do GLPI, terminar a instalação sem erro não basta. O usuário precisa conseguir entrar, abrir o chamado e receber resposta. O artigo expressa a visão do autor e foi consultado em parte; o checklist abaixo é uma aplicação sugerida pelo Radar.",
+   "actions": [
+    "Definir, antes da mudança, três a cinco tarefas do usuário que precisam funcionar, como entrar, abrir chamado, anexar arquivo e aprovar.",
+    "Incluir a central de serviços nos testes de homologação e na decisão de liberar.",
+    "Combinar critérios de retorno à versão anterior e quem decide.",
+    "Acompanhar nos primeiros dias falhas de login, chamados sobre o próprio GLPI e notificações não entregues.",
+    "Registrar as lições e ajustar o roteiro da próxima atualização."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/from-system-delivery-to-service-excellence-lessons-from-transportation-operations-2026-12-07",
+   "source": "PeopleCert Community · artigo de opinião",
+   "date": "2026-12-30",
+   "publishedAt": "2026-12-30T08:01:53Z"
+  },
   {
    "id": "glpi-plugins-sete-cves-20261229",
    "themes": [
@@ -12,10 +148,10 @@
     "Segurança"
    ],
    "kind": "Alerta",
-   "priority": "Atenção",
+   "priority": "Crítico",
    "title": "Sete plugins do GLPI têm falhas de alta gravidade já corrigidas",
-   "summary": "Foram publicados registros de CVE para sete plugins. Versões corrigidas: GenericObject 2.14.15, Escalade 2.9.20 e 2.10.4, OAuth IMAP 1.5.3, Formcreator 2.13.11, Fields 1.24.1, Order 2.12.8 e TreeView 1.20.2. Quem usa versão anterior na mesma linha deve atualizar.",
-   "impact": "A falha do GenericObject permite executar código no servidor, mas exige conta autorizada a alterar tipos de objeto e atinge as versões 2.12.0 a 2.14.14, compatíveis com o GLPI 10. No Escalade, um usuário com acesso limitado a um chamado pode cloná-lo, vinculá-lo e incluir atores sem permissão. Nos outros cinco, quem tem privilégio de edição pode gravar um script que roda no navegador de outras pessoas: OAuth IMAP 1.5.0 a 1.5.2, Formcreator 2.9.0 a 2.13.10, Fields 1.24.0 e anteriores, Order 2.12.7 e anteriores e TreeView 1.20.1. Nenhuma exploração conhecida foi indicada nos registros do Escalade, do Order e do TreeView. Outros plugins não devem ser considerados afetados por isso.",
+   "summary": "Foram publicados registros de CVE para sete plugins. Versões corrigidas: GenericObject 2.14.16, Escalade 2.9.20 e 2.10.4, OAuth IMAP 1.5.3, Formcreator 2.13.11, Fields 1.24.1, Order 2.12.8 e TreeView 1.20.2. Quem usa versão anterior na mesma linha deve atualizar.",
+   "impact": "Atualização: a CISA informou que a falha do GenericObject está em exploração ativa, e a versão 2.14.15, indicada antes neste item, mantém outras duas falhas que dispensam login; use a 2.14.16. A falha do GenericObject permite executar código no servidor, mas exige conta autorizada a alterar tipos de objeto e atinge as versões 2.12.0 a 2.14.14, compatíveis com o GLPI 10. No Escalade, um usuário com acesso limitado a um chamado pode cloná-lo, vinculá-lo e incluir atores sem permissão. Nos outros cinco, quem tem privilégio de edição pode gravar um script que roda no navegador de outras pessoas: OAuth IMAP 1.5.0 a 1.5.2, Formcreator 2.9.0 a 2.13.10, Fields 1.24.0 e anteriores, Order 2.12.7 e anteriores e TreeView 1.20.1. Nenhuma exploração conhecida foi indicada nos registros do Escalade, do Order e do TreeView. Outros plugins não devem ser considerados afetados por isso.",
    "actions": [
     "Listar os plugins instalados, inclusive os desativados, e comparar cada versão com a corrigida (CVE-2026-52728, 50531, 61796, 46422, 50537, 50535 e 50533).",
     "Escolher a versão mais recente compatível com a sua linha do GLPI; ela pode ser posterior à que trouxe a correção.",
