@@ -2,7 +2,7 @@
  "checkedAt": "2026-12-30T08:01:53Z",
  "edition": "2026-12-28",
  "status": "Curadoria verificada com limitações",
- "note": "Destaque para duas falhas em exploração ativa segundo a CISA, agência de cibersegurança dos EUA: uma no plugin GenericObject, para GLPI 10, e outra no GLPI anterior à 9.5.2. O alerta de ontem sobre plugins foi corrigido: para o GenericObject, o destino passa a ser a versão 2.14.16. O suporte oficial de segurança do PHP 8.2 termina amanhã, 31 de dezembro de 2026. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br e ITIL; esses temas trazem guias. Não puderam ser consultados: a página original do alerta da CISA e os avisos do GenericObject no GitHub (os dados vêm de fontes secundárias que os citam e concordam entre si), a página de segurança do GLPI, o arquivo de notícias do PHP e a situação atual dos repositórios glpinewentity, govbrsso e glpisqlforms. As listas de versões do GLPI e do Data Injection no GitHub só abriram em cópias antigas. O artigo de ITIL abriu apenas em parte. Falha de consulta não indica ausência de mudanças.",
+ "note": "Destaque para duas falhas em exploração ativa segundo a CISA, agência de cibersegurança dos EUA: uma no plugin GenericObject, para GLPI 10, e outra no GLPI anterior à 9.5.2. O alerta de ontem sobre plugins foi corrigido: para o GenericObject, o destino passa a ser a versão 2.14.16. O suporte oficial de segurança do PHP 8.2 termina amanhã, 31 de dezembro de 2026. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br e ITIL; esses temas trazem guias. Não puderam ser consultados: a página original do alerta da CISA e os avisos do GenericObject no GitHub (os dados vêm de fontes secundárias que os citam e concordam entre si), a página de segurança do GLPI, o arquivo de notícias do PHP e a situação atual dos repositórios glpinewentity e govbrsso. As listas de versões do GLPI e do Data Injection no GitHub só abriram em cópias antigas. O artigo de ITIL abriu apenas em parte. Falha de consulta não indica ausência de mudanças.",
  "items": [
   {
    "id": "genericobject-exploracao-ativa-20261230",
@@ -656,7 +656,7 @@
    ],
    "title": "GLPI 11.0.14 e 12.0.3 corrigem cinco falhas de alta gravidade",
    "summary": "O projeto recomenda atualizar: as versões corrigem acesso não autenticado a credenciais de agentes de inventário, criação de usuários fora das entidades autorizadas, acesso indevido a documentos em formulários e duas falhas de elevação de privilégios.",
-   "impact": "Instâncias das linhas 11 e 12 anteriores às correções devem ser avaliadas com prioridade. Os avisos identificam correções no núcleo, sem confirmar vulnerabilidade ou incompatibilidade nos plugins glpinewentity, govbrsso ou glpisqlforms.",
+   "impact": "Instâncias das linhas 11 e 12 anteriores às correções devem ser avaliadas com prioridade. Os avisos identificam correções no núcleo, sem confirmar vulnerabilidade ou incompatibilidade nos plugins glpinewentity ou govbrsso.",
    "actions": [
     "Conferir versão instalada e avisos oficiais; preparar backup e testar restauração.",
     "Homologar a versão corrigida da linha utilizada e os plugins na versão exata.",
