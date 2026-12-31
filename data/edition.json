@@ -1,9 +1,145 @@
 {
- "checkedAt": "2026-12-30T08:01:53Z",
+ "checkedAt": "2026-12-31T08:02:49Z",
  "edition": "2026-12-28",
  "status": "Curadoria verificada com limitações",
- "note": "Destaque para duas falhas em exploração ativa segundo a CISA, agência de cibersegurança dos EUA: uma no plugin GenericObject, para GLPI 10, e outra no GLPI anterior à 9.5.2. O alerta de ontem sobre plugins foi corrigido: para o GenericObject, o destino passa a ser a versão 2.14.16. O suporte oficial de segurança do PHP 8.2 termina amanhã, 31 de dezembro de 2026. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br e ITIL; esses temas trazem guias. Não puderam ser consultados: a página original do alerta da CISA e os avisos do GenericObject no GitHub (os dados vêm de fontes secundárias que os citam e concordam entre si), a página de segurança do GLPI, o arquivo de notícias do PHP e a situação atual dos repositórios glpinewentity e govbrsso. As listas de versões do GLPI e do Data Injection no GitHub só abriram em cópias antigas. O artigo de ITIL abriu apenas em parte. Falha de consulta não indica ausência de mudanças.",
+ "note": "Destaques: uma falha média do GLPI, registrada ontem, que expõe dispositivos de outros usuários e ainda não tem versão corrigida localizada, e o último dia de suporte oficial do PHP 8.2. Não foi localizada versão do GLPI posterior à 11.0.14 e à 12.0.3. Os demais itens são guias. Sem novidades relevantes confirmadas nesta semana para login Google, gov.br, ITIL e plugins gratuitos. Não puderam ser consultados: o relato e a correção da CVE-2026-162533 no GitHub (os dados vêm de registros públicos que concordam entre si), a página de segurança do GLPI, as notas de versão do login Google e a página inicial do roteiro técnico do gov.br. A lista de versões do GLPI no GitHub abriu em cópia antiga, e a versão atual foi conferida em outras fontes. As datas de suporte do PHP nas distribuições vêm de fonte secundária. O artigo de ITIL abriu apenas em parte. Falha de consulta não indica ausência de mudanças.",
  "items": [
+  {
+   "id": "glpi-meus-dispositivos-cve-162533-20261231",
+   "themes": [
+    "GLPI 11",
+    "Segurança",
+    "ITSM"
+   ],
+   "kind": "Alerta",
+   "priority": "Atenção",
+   "title": "GLPI: usuário comum pode ver dispositivos de outras pessoas",
+   "summary": "A CVE-2026-162533 atinge o GLPI 10.0.21 a 10.0.28, 11.0.2 a 11.0.14 e 12.0.0 a 12.0.3. Quem tem a opção \"Meus dispositivos\" no chamado, incluindo o perfil Self-Service padrão, pode consultar nome, número de série e de inventário dos ativos de outro usuário.",
+   "impact": "A gravidade é média: a falha exige login e só permite leitura, mas expõe dados de patrimônio. As versões mais recentes das linhas 11 e 12 estão na faixa afetada. Os registros citam uma correção no código, mas nenhuma versão publicada que a inclua foi localizada. Um dos registros consultados informa não haver exploração observada. Outra falha média, a CVE-2026-150131, afeta certos formulários e está detalhada em item próprio.",
+   "actions": [
+    "Identificar quais perfis têm a opção de vincular \"Meus dispositivos\" ao chamado e retirá-la, temporariamente, de quem não precisa dela.",
+    "Procurar nos logs do servidor web um volume incomum de chamadas a ajax/getDropdownMyDevices.php.",
+    "Acompanhar os próximos lançamentos e confirmar nas notas se a CVE foi corrigida; não aplicar alteração avulsa em produção sem homologar.",
+    "Em homologação, testar com dois usuários Self-Service a abertura de chamado com e sem a opção, os formulários que pedem um ativo e os plugins de inventário."
+   ],
+   "url": "https://vulntracker.io/cves/CVE-2026-162533",
+   "source": "VulnTracker · registro público da CVE",
+   "date": "2026-12-31",
+   "publishedAt": "2026-12-31T08:02:49Z"
+  },
+  {
+   "id": "php82-ultimo-dia-distribuicoes-20261231",
+   "themes": [
+    "Segurança",
+    "GLPI 11",
+    "Plugins"
+   ],
+   "kind": "Alerta",
+   "priority": "Crítico",
+   "title": "PHP 8.2 perde hoje o suporte oficial: veja quem ainda corrige",
+   "summary": "Hoje termina o suporte de segurança do projeto PHP à linha 8.2, que já não aparece entre as versões suportadas. Segundo levantamento da WZ-IT, o Debian 12 mantém o pacote pelo LTS até junho de 2028, e o RHEL e o AlmaLinux 8 e 9, até maio de 2029.",
+   "impact": "O servidor não para de funcionar, mas a origem do pacote passa a definir se haverá correções. Quem compilou o PHP ou usa a imagem oficial do Docker não deve contar com novas correções do projeto. Conforme o mesmo levantamento, o GLPI 11 exige no mínimo PHP 8.2 e o GLPI 12, no mínimo 8.3. As datas das distribuições vêm de fonte secundária; confirme com o fornecedor.",
+   "actions": [
+    "Descobrir a origem do PHP em cada servidor: distribuição, repositório de terceiros, imagem de contêiner ou compilação própria.",
+    "Conferir a versão no servidor web e na linha de comando, que podem ser diferentes.",
+    "Se o pacote for da distribuição, confirmar o prazo e manter as atualizações de segurança ativas; nos demais casos, planejar com prioridade a ida para uma linha suportada.",
+    "Em homologação, testar com o novo PHP o login local, Google e gov.br, formulários, APIs, plugins, extensões e ações automáticas."
+   ],
+   "url": "https://www.php.net/supported-versions.php",
+   "source": "PHP · versões suportadas; prazos das distribuições: WZ-IT",
+   "date": "2026-12-31",
+   "publishedAt": "2026-12-31T08:02:49Z"
+  },
+  {
+   "id": "glpi-formulario-supervisor-cve-150131-20261231",
+   "themes": [
+    "GLPI 11",
+    "Segurança"
+   ],
+   "kind": "Guia",
+   "priority": "Atenção",
+   "title": "GLPI: revise formulários que usam o supervisor como ator",
+   "summary": "A CVE-2026-150131, já conhecida, atinge o GLPI 11.0.0 a 11.0.14 e 12.0.0 a 12.0.3. Se o destino do formulário define o requerente ou o observador como supervisor de quem preencheu, um usuário comum pode indicar o supervisor de outra pessoa.",
+   "impact": "O chamado pode sair em nome errado e acionar notificações, SLA e aprovações indevidas. Só há risco com essa configuração, que não é a padrão. O relato no repositório oficial informa teste na linha 12 e conclusão por leitura do código na 11. O GLPI 10 não é afetado. Não foi localizada versão corrigida.",
+   "actions": [
+    "Abrir o destino de cada formulário e procurar a opção de supervisor de quem preencheu em Requerente e Observador.",
+    "Onde ela existir, trocar por outra regra de ator até haver correção, avaliando o efeito nas aprovações.",
+    "Revisar chamados recentes desses formulários em que o supervisor não corresponde ao solicitante.",
+    "Testar em homologação o preenchimento por conta própria e por delegação, as notificações, o SLA e a aprovação."
+   ],
+   "url": "https://github.com/glpi-project/glpi/issues/26693",
+   "source": "GLPI · relato no repositório oficial",
+   "date": "2026-12-31",
+   "publishedAt": "2026-12-31T08:02:49Z"
+  },
+  {
+   "id": "google-auth-time-amr-20261231",
+   "themes": [
+    "Google",
+    "Segurança"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "Google: saiba quando e como o usuário se autenticou",
+   "summary": "Referência permanente: aplicativos verificados podem pedir ao Google dois dados no ID token. O auth_time informa quando a pessoa se autenticou na conta Google, e o amr lista os métodos usados, como senha ou múltiplos fatores.",
+   "impact": "Com esses dados, uma integração pode pedir nova autenticação antes de uma ação sensível ou exigir múltiplos fatores de administradores. O recurso vale para contas pessoais e do Workspace, mas depende de suporte no código da integração; não foi verificado se algum plugin do GLPI o utiliza.",
+   "actions": [
+    "Confirmar se o aplicativo está verificado no Google e se a integração permite enviar o parâmetro claims.",
+    "Validar assinatura, emissor, destinatário e validade do ID token antes de usar os novos campos.",
+    "Definir o que fazer quando os campos não vierem, sem bloquear todos os usuários por engano.",
+    "Testar em homologação sessão recente e antiga, conta com e sem múltiplos fatores e acesso de administrador."
+   ],
+   "url": "https://developers.googleblog.com/enhance-security-and-trust-new-session-metadata-in-sign-in-with-google/",
+   "source": "Google · blog para desenvolvedores",
+   "date": "2026-12-31",
+   "publishedAt": "2026-12-31T08:02:49Z"
+  },
+  {
+   "id": "govbr-prazos-integracao-20261231",
+   "themes": [
+    "gov.br",
+    "ITSM"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "gov.br: acompanhe os prazos para não perder a solicitação de integração",
+   "summary": "Referência permanente: o governo federal prevê 10 dias úteis para analisar o pedido de integração e até 3 dias úteis para liberar credenciais, salvo ajustes. O órgão também tem prazos, e a falta de interação cancela a solicitação automaticamente.",
+   "impact": "Etapas iniciais, dados da credencial de homologação e confirmação têm 30 dias cada. Após receber a credencial de produção, o órgão tem 30 dias para informar quando o serviço estará disponível. Um pedido parado obriga a recomeçar e pode atrasar a oferta do login no GLPI.",
+   "actions": [
+    "Definir um responsável e um substituto, ambos com conta gov.br prata ou ouro, para acompanhar o pedido.",
+    "Registrar cada prazo como tarefa com lembrete no GLPI.",
+    "Reservar tempo para homologar login, logout, URLs de retorno e contas de níveis diferentes antes de pedir a produção.",
+    "Informar a data de disponibilização e pedir mais prazo pelo portal, se necessário.",
+    "Usar o serviço de Pós-Integração para alterar URLs ou renovar o client secret."
+   ],
+   "url": "https://www.gov.br/governodigital/pt-br/identidade/identidade-digital-para-gestores-publicos/duvidas-frequentes-do-ecossistema-da-identidade-digital-gov-br",
+   "source": "Governo Federal · Governo Digital",
+   "date": "2026-12-31",
+   "publishedAt": "2026-12-31T08:02:49Z"
+  },
+  {
+   "id": "itil-autoatendimento-adocao-20261231",
+   "themes": [
+    "ITIL",
+    "ITSM"
+   ],
+   "kind": "Guia",
+   "priority": "Referência",
+   "title": "ITIL: prepare as pessoas antes de lançar o autoatendimento",
+   "summary": "Um artigo da comunidade ITIL da PeopleCert defende que o sucesso do autoatendimento depende mais de cultura, apoio interno e adesão do que da ferramenta ou da publicação do catálogo. A autora recomenda partir do que já funciona e explicar o valor da mudança.",
+   "impact": "Publicar formulários no GLPI não garante que as pessoas deixem o telefone ou o e-mail. O artigo expressa a visão da autora e foi consultado em parte; o checklist é uma aplicação sugerida pelo Radar.",
+   "actions": [
+    "Levantar o que já funciona no atendimento atual e manter isso no novo fluxo.",
+    "Escolher poucos serviços muito pedidos para começar e descrevê-los na linguagem do usuário.",
+    "Explicar a cada área o que ela ganha com o portal, sem termos técnicos.",
+    "Em homologação, pedir a usuários de fora da TI que abram um chamado sem ajuda e anotar onde travam.",
+    "Acompanhar por mês a parcela de chamados abertos pelo portal e os formulários abandonados ou pouco usados."
+   ],
+   "url": "https://community.peoplecert.org/public/clubs/itil/blogs/service-catalogues-designed-around-the-user-value-simplicity-and-holistic-integration-2026-12-07",
+   "source": "PeopleCert Community · artigo de opinião",
+   "date": "2026-12-31",
+   "publishedAt": "2026-12-31T08:02:49Z"
+  },
   {
    "id": "genericobject-exploracao-ativa-20261230",
    "themes": [
@@ -1622,13 +1758,13 @@
   {
    "version": "GLPI 11.0.14",
    "status": "Priorizar homologação",
-   "detail": "Corrige cinco falhas de alta gravidade; validar segurança e plugins antes da produção.",
+   "detail": "Corrige cinco falhas de alta gravidade; validar segurança e plugins antes da produção. Duas falhas médias ainda sem versão corrigida localizada: CVE-2026-162533 (Meus dispositivos) e CVE-2026-150131 (formulários).",
    "url": "https://github.com/glpi-project/glpi/releases/tag/11.0.14"
   },
   {
    "version": "GLPI 12.0.3",
    "status": "Priorizar homologação",
-   "detail": "Correções de segurança na linha 12; validar migração, integrações e plugins.",
+   "detail": "Correções de segurança na linha 12; validar migração, integrações e plugins. Duas falhas médias ainda sem versão corrigida localizada: CVE-2026-162533 (Meus dispositivos) e CVE-2026-150131 (formulários).",
    "url": "https://github.com/glpi-project/glpi/releases/tag/12.0.3"
   },
   {
